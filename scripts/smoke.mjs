@@ -23,6 +23,15 @@ for (const [file, text] of checks) {
       console.error(`${file}: case study sections, contents list or next link missing or out of order`); failed = true; continue;
     }
   }
+  if (file === 'dist/index.html') {
+    const slugs = ['london-living', 'the-island', 'goals-assistant', 'kindle-daily', 'clear80', 'development-system'];
+    const at = slugs.map((s) => html.indexOf(`href="/projects/${s}/"`));
+    const cards = (html.match(/<li class="card[ "]/g) || []).length;
+    const intro = html.indexOf('class="intro"'), how = html.lastIndexOf('href="/projects/development-system/"'), contact = html.indexOf('class="contact-block"');
+    if (cards !== 6 || at.some((i) => i < 0) || at.some((i, k) => k && i < at[k - 1]) || !(intro < at[0] && at[5] < how && how < contact) || /<img[^>]*>/.test(html) === false || !/<img[^>]*loading="lazy"[^>]*width="\d+"[^>]*height="\d+"|<img[^>]*width="\d+"[^>]*height="\d+"[^>]*loading="lazy"/.test(html)) {
+      console.error(`${file}: landing needs intro, six cards in order, how-I-work line, contact block, lazy sized images`); failed = true; continue;
+    }
+  }
   const broken = brokenLinks(html);
   if (broken.length) { console.error(`${file}: navigation or footer links with no built page: ${broken.join(', ')}`); failed = true; continue; }
   console.log(`ok ${file}`);

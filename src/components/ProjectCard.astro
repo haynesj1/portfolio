@@ -1,0 +1,20 @@
+---
+import placeholder from '../assets/card-placeholder.webp';
+import { formatDate } from '../data/projects.mjs';
+
+// One card is one link to the project page. Wording is a marked placeholder until the owner supplies it.
+const { project, featured = false, first = false } = Astro.props;
+---
+<li class:list={['card', { featured }]}>
+  <a href={`/projects/${project.slug}/`}>
+    <img src={placeholder.src} width={placeholder.width} height={placeholder.height} alt="" loading={first ? 'eager' : 'lazy'} decoding="async" />
+    <span class="card-body">
+      <h3>{project.title}</h3>
+      <span class="promise placeholder">Placeholder: one-line promise to be supplied.</span>
+      <span class="card-meta">
+        <span class="chip">{project.status}</span>
+        <span>Updated <time datetime={project.updated}>{formatDate(project.updated)}</time></span>
+      </span>
+    </span>
+  </a>
+</li>
