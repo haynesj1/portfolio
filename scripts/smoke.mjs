@@ -25,7 +25,8 @@ for (const [file, text] of checks) {
   }
   if (file === 'dist/index.html') {
     const slugs = ['london-living', 'the-island', 'goals-assistant', 'kindle-daily', 'clear80', 'development-system'];
-    const at = slugs.map((s) => html.indexOf(`href="/projects/${s}/"`));
+    const from = html.indexOf('class="intro"');
+    const at = slugs.map((s) => html.indexOf(`href="/projects/${s}/"`, from));
     const cards = (html.match(/<li class="card[ "]/g) || []).length;
     const intro = html.indexOf('class="intro"'), how = html.lastIndexOf('href="/projects/development-system/"'), contact = html.indexOf('class="contact-block"');
     if (cards !== 6 || at.some((i) => i < 0) || at.some((i, k) => k && i < at[k - 1]) || !(intro < at[0] && at[5] < how && how < contact) || /<img[^>]*>/.test(html) === false || !/<img[^>]*loading="lazy"[^>]*width="\d+"[^>]*height="\d+"|<img[^>]*width="\d+"[^>]*height="\d+"[^>]*loading="lazy"/.test(html)) {
