@@ -7,6 +7,8 @@ const checks = [
   ['dist/example-project/index.html', 'synthetic fixture'],
   ['dist/about/index.html', '<h1>About</h1>'],
   ['dist/contact/index.html', '<h1>Contact</h1>'],
+  ...['london-living', 'the-island', 'goals-assistant', 'kindle-daily', 'clear80', 'development-system']
+    .map((s) => [`dist/projects/${s}/index.html`, 'In build']),
 ];
 let failed = false;
 for (const [file, text] of checks) {
@@ -15,6 +17,13 @@ for (const [file, text] of checks) {
   if (!html.includes(text)) { console.error(`${file} lacks "${text}"`); failed = true; continue; }
   if (file.includes('example-project') && !/<h1[^>]*>Example project<\/h1>/.test(html)) {
     console.error(`${file}: MDX heading not rendered`); failed = true; continue;
+  }
+  if (file.includes('/projects/') || file.includes('example-project')) {
+    const sections = ['what-it-is', 'what-was-hard', 'decisions', 'how-i-know', 'what-went-wrong', 'code-and-links'];
+    const at = sections.map((id) => html.indexOf(`id="${id}"`));
+    if (at.some((i) => i < 0) || at.some((i, k) => k && i < at[k - 1]) || !html.includes('class="toc"') || !html.includes('next-project')) {
+      console.error(`${file}: case study sections, contents list or next link missing or out of order`); failed = true; continue;
+    }
   }
   const broken = brokenLinks(html);
   if (broken.length) { console.error(`${file}: navigation or footer links with no built page: ${broken.join(', ')}`); failed = true; continue; }

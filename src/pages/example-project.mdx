@@ -1,11 +1,9 @@
 ---
-layout: ../layouts/Base.astro
 title: Example project (synthetic fixture)
 ---
+import ProjectPage from '../components/ProjectPage.astro';
 
-# Example project
-
-This page is a synthetic fixture. It shows that an MDX page renders; it is not real project content.
-
-- Item one
-- Item two
+<ProjectPage
+  synthetic
+  project={{ slug: 'example-project', title: 'Example project', demo: 'recording', codeAllowed: false, codeUrl: null }}
+/>

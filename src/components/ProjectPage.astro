@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { CASE_STUDY_SECTIONS, codeLink, nextProject, projectBySlug } from '../data/projects.mjs';
+
+// One template for every project page. `project` is a data entry; `synthetic` marks the fixture page.
+const { project: given, slug, synthetic = false } = Astro.props;
+const project = given ?? projectBySlug(slug);
+const next = nextProject(project.slug);
+const code = codeLink(project);
+const hasContact = Object.keys(import.meta.glob('/src/pages/contact{.astro,.mdx,.md,/index.*}')).length > 0;
+const placeholder = synthetic ? 'Synthetic fixture text.' : 'Placeholder: wording to be supplied by the owner.';
+---
+<Base title={synthetic ? `${project.title} (synthetic fixture)` : project.title}>
+  <article class="project">
+    <header>
+      <h1>{project.title}</h1>
+      <p class="promise">{synthetic ? 'Synthetic one-line promise for the template fixture.' : 'Placeholder: one-line promise to be supplied.'}</p>
+      <p class="meta">
+        <span class="chip">In build</span>
+        {code && <a href={code}>Code</a>}
+      </p>
+    </header>
+
+    <section class="demo" aria-labelledby="demo-h">
+      <h2 id="demo-h">Demo</h2>
+      <div class="demo-slot"><p>Placeholder: demo ({project.demo}) to come.</p></div>
+    </section>
+
+    <section class="case-study" aria-labelledby="cs-h">
+      <h2 id="cs-h">Case study</h2>
+      <details class="toc">
+        <summary>Contents</summary>
+        <ol>
+          {CASE_STUDY_SECTIONS.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+        </ol>
+      </details>
+      {CASE_STUDY_SECTIONS.map((s) => (
+        <section id={s.id} aria-labelledby={`${s.id}-h`}>
+          <h3 id={`${s.id}-h`}>{s.title}</h3>
+          <p class="placeholder">{placeholder}</p>
+        </section>
+      ))}
+    </section>
+
+    <section class="facts" aria-labelledby="facts-h">
+      <h2 id="facts-h">Facts</h2>
+      <dl>
+        <dt>Stack</dt><dd class="placeholder">Placeholder: to be supplied.</dd>
+        <dt>Dates</dt><dd class="placeholder">Placeholder: to be supplied.</dd>
+      </dl>
+    </section>
+
+    <section class="contact-block" aria-labelledby="contact-h">
+      <h2 id="contact-h">Get in touch</h2>
+      {hasContact ? <p><a href="/contact/">Contact me</a></p> : <p class="placeholder">Placeholder: contact details to come.</p>}
+    </section>
+
+    <nav class="next-project" aria-label="Next project">
+      <a href={`/projects/${next.slug}/`}>Next project: {next.title}</a>
+    </nav>
+  </article>
+</Base>
