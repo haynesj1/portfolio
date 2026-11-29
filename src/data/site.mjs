@@ -1,8 +1,8 @@
-// Values the owner sets. Empty by default: nothing personal is committed by the build.
-// linkedin: full profile address, e.g. 'https://www.linkedin.com/in/...'
+// Values the owner sets. Nothing goes here unless the owner gave it.
+// linkedin: full profile address. Given by the owner on 29 Nov 2026 (vision, decision 3).
 // email: address for the mailto link; set once the portfolio's own domain exists.
 export const contact = {
-  linkedin: '',
+  linkedin: 'https://www.linkedin.com/in/jordan--haynes/',
   email: '',
 };
 
