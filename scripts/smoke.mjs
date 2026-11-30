@@ -23,6 +23,19 @@ for (const [file, text] of checks) {
       console.error(`${file}: case study sections, contents list or next link missing or out of order`); failed = true; continue;
     }
   }
+  if (file.includes('/projects/') || file.includes('example-project')) {
+    // Section-slot rendering: supplied MDX sections replace the placeholder; sections without content keep it.
+    const ids = ['what-it-is', 'what-was-hard', 'decisions', 'how-i-know', 'what-went-wrong', 'code-and-links'];
+    const supplied = file.includes('development-system') ? ids : [];
+    const bad = ids.filter((id, k) => {
+      const start = html.indexOf(`id="${id}"`);
+      const end = k + 1 < ids.length ? html.indexOf(`id="${ids[k + 1]}"`) : html.indexOf('class="facts"');
+      const body = html.slice(start, end);
+      const hasPlaceholder = body.includes('class="placeholder"');
+      return supplied.includes(id) ? hasPlaceholder || body.length < 150 : !hasPlaceholder;
+    });
+    if (bad.length) { console.error(`${file}: section content or placeholder wrong for ${bad.join(', ')}`); failed = true; continue; }
+  }
   const broken = brokenLinks(html);
   if (broken.length) { console.error(`${file}: navigation or footer links with no built page: ${broken.join(', ')}`); failed = true; continue; }
   console.log(`ok ${file}`);
