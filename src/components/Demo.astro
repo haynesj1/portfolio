@@ -46,36 +46,6 @@ const kind = embedUrl || state === 'recording' ? state : 'placeholder';
   )}
 </div>
 <script>
-  document.querySelectorAll<HTMLElement>('.demo-block[data-demo]:not([data-demo="placeholder"])').forEach((block) => {
-    const start = block.querySelector<HTMLButtonElement>('[data-start]');
-    const poster = block.querySelector<HTMLElement>('[data-poster]');
-    const live = block.querySelector<HTMLElement>('[data-live]');
-    const failed = block.querySelector<HTMLElement>('[data-failed]');
-    const media = block.querySelector<HTMLVideoElement | HTMLIFrameElement>('[data-media]');
-    const pause = block.querySelector<HTMLButtonElement>('[data-pause]');
-    if (!start || !poster || !live || !media) return;
-    const fail = () => { live.hidden = true; if (failed) { failed.hidden = false; } poster.hidden = false; start.hidden = true; };
-    start.addEventListener('click', () => {
-      poster.hidden = true;
-      live.hidden = false;
-      media.addEventListener('error', fail, { once: true });
-      media.setAttribute('src', media.dataset.src ?? '');
-      if (media instanceof HTMLVideoElement) {
-        media.addEventListener('error', fail);
-        void media.play().catch(() => {});
-        if (pause) {
-          pause.hidden = false;
-          pause.addEventListener('click', () => { if (media.paused) { void media.play(); } else { media.pause(); } });
-          media.addEventListener('pause', () => { pause.textContent = 'Play'; });
-          media.addEventListener('play', () => { pause.textContent = 'Pause'; });
-        }
-        media.focus();
-      } else {
-        // An iframe gives no error event for a blocked page, so give up if it has not loaded in time.
-        const timer = setTimeout(fail, 10000);
-        media.addEventListener('load', () => clearTimeout(timer), { once: true });
-        media.focus();
-      }
-    });
-  });
+  import { initDemo } from '../demo-client.mjs';
+  document.querySelectorAll<HTMLElement>('.demo-block[data-demo]:not([data-demo="placeholder"])').forEach((block) => initDemo(block));
 </script>

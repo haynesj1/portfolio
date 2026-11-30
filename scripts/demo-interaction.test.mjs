@@ -1,0 +1,92 @@
+// Browser tests of the demo block's client behaviour. The markup mirrors src/components/Demo.astro (same data attributes).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+
+const code = readFileSync(new URL('../src/demo-client.mjs', import.meta.url), 'utf8').replace('export function', 'function').replace('export const', 'const');
+const shell = (inner, kind) => `<!doctype html><html lang="en"><body>
+<div class="demo-block" data-demo="${kind}"><div class="demo-frame">
+<div data-poster><button type="button" data-start>Start</button></div>
+<div data-live hidden>${inner}</div>
+<div data-failed hidden role="alert"><p>The demo did not load.</p></div></div>
+${kind === 'recording' ? '<button type="button" data-pause hidden>Pause</button>' : ''}</div></body></html>`;
+
+let browser;
+const launch = () => chromium.launch(existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] } : {});
+async function open(html, timeout = 10000) {
+  browser ??= await launch();
+  const page = await browser.newPage();
+  const requests = [];
+  await page.route('**/*', (route) => {
+    const url = route.request().url();
+    if (url.startsWith('about:') || url.startsWith('data:')) return route.continue();
+    requests.push(url);
+    if (url.includes('ok-embed')) return route.fulfill({ contentType: 'text/html', body: '<p>demo</p>' });
+    if (url.includes('blocked')) return; // never answers, so the frame never loads
+    return route.abort();
+  });
+  await page.setContent(html);
+  await page.evaluate(`${code}; window.__t = ${timeout}; document.querySelectorAll('.demo-block').forEach((b) => initDemo(b, window.__t));`);
+  return { page, requests };
+}
+test.after(async () => { await browser?.close(); });
+
+test('embed: nothing is requested until Enter on the button, then the frame loads', async () => {
+  const { page, requests } = await open(shell('<iframe title="T" data-media data-src="https://example.test/ok-embed"></iframe>', 'embed'));
+  assert.equal(await page.getAttribute('iframe', 'src'), null);
+  assert.deepEqual(requests, []);
+  await page.focus('[data-start]');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.getAttribute('iframe', 'src'), 'https://example.test/ok-embed');
+  assert.equal(await page.isHidden('[data-poster]'), true);
+  assert.equal(await page.isVisible('[data-live]'), true);
+  await page.waitForTimeout(300);
+  assert.equal(await page.isHidden('[data-failed]'), true);
+  await page.close();
+});
+test('embed: Space also starts it', async () => {
+  const { page } = await open(shell('<iframe title="T" data-media data-src="https://example.test/ok-embed"></iframe>', 'embed'));
+  await page.focus('[data-start]');
+  await page.keyboard.press('Space');
+  assert.equal(await page.getAttribute('iframe', 'src'), 'https://example.test/ok-embed');
+  await page.close();
+});
+test('embed: shows the failure state when it has not loaded in time', async () => {
+  const { page } = await open(shell('<iframe title="T" data-media data-src="https://example.test/blocked"></iframe>', 'embed'), 300);
+  await page.click('[data-start]');
+  await page.waitForSelector('[data-failed]:not([hidden])', { timeout: 3000 });
+  assert.equal(await page.isHidden('[data-live]'), true);
+  assert.equal(await page.isHidden('[data-start]'), true);
+  await page.close();
+});
+test('recording: not loaded until pressed; pause button toggles; error shows the failure state', async () => {
+  const { page, requests } = await open(shell('<video controls preload="none" data-media data-src="https://example.test/missing.mp4"></video>', 'recording'));
+  assert.equal(await page.getAttribute('video', 'src'), null);
+  assert.equal(await page.isHidden('[data-pause]'), true);
+  assert.deepEqual(requests, []);
+  await page.click('[data-start]');
+  assert.equal(await page.getAttribute('video', 'src'), 'https://example.test/missing.mp4');
+  assert.equal(await page.isVisible('[data-pause]'), true);
+  await page.waitForSelector('[data-failed]:not([hidden])', { timeout: 5000 });
+  assert.equal(await page.isHidden('[data-live]'), true);
+  await page.close();
+});
+test('recording: pause button pauses and plays a video', async () => {
+  const { page } = await open(shell('<video controls preload="none" data-media data-src="x"></video>', 'recording'));
+  // Stub playback so no media file is needed.
+  await page.evaluate(() => {
+    const v = document.querySelector('video');
+    let paused = true;
+    Object.defineProperty(v, 'paused', { get: () => paused });
+    v.play = () => { paused = false; v.dispatchEvent(new Event('play')); return Promise.resolve(); };
+    v.pause = () => { paused = true; v.dispatchEvent(new Event('pause')); };
+  });
+  await page.click('[data-start]');
+  await page.waitForFunction(() => document.querySelector('[data-pause]').textContent === 'Pause');
+  await page.click('[data-pause]');
+  assert.equal(await page.textContent('[data-pause]'), 'Play');
+  await page.click('[data-pause]');
+  assert.equal(await page.textContent('[data-pause]'), 'Pause');
+  await page.close();
+});
