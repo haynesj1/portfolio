@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Demo from './Demo.astro';
 import { CASE_STUDY_SECTIONS, codeLink, nextProject, projectBySlug } from '../data/projects.mjs';
 
 // One template for every project page. `project` is a data entry; `synthetic` marks the fixture page.
@@ -23,7 +24,7 @@ const placeholder = synthetic ? 'Synthetic fixture text.' : 'Placeholder: wordin
 
     <section class="demo" aria-labelledby="demo-h">
       <h2 id="demo-h">Demo</h2>
-      <div class="demo-slot"><p>Placeholder: demo ({project.demo}) to come.</p></div>
+      <Demo project={project} synthetic={synthetic} />
     </section>
 
     <section class="case-study" aria-labelledby="cs-h">

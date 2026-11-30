@@ -1,0 +1,81 @@
+---
+import { demoState, demoButtonLabel, safeEmbedUrl } from '../demo.mjs';
+// The demo block: a poster first; nothing loads until the visitor asks.
+const { project, spec = project.demoSpec, synthetic = false } = Astro.props;
+const state = demoState(spec);
+const embedUrl = state === 'embed' ? safeEmbedUrl(spec.url) : null;
+const kind = embedUrl || state === 'recording' ? state : 'placeholder';
+---
+<div class="demo-block" data-demo={kind}>
+  <div class="demo-frame">
+    {kind === 'placeholder' ? (
+      <div class="demo-poster">
+        <p class="placeholder">Placeholder: demo ({project.demo}) to come.</p>
+      </div>
+    ) : (
+      <>
+        <div class="demo-poster" data-poster>
+          {spec.poster && <img src={spec.poster} alt="" width="1600" height="1000" />}
+          <p class="demo-name">{synthetic ? 'Synthetic demo' : project.title}</p>
+          <button type="button" class="demo-start" data-start>{demoButtonLabel(kind)}<span class="visually-hidden"> for {project.title}</span></button>
+        </div>
+        <div class="demo-live" data-live hidden>
+          {kind === 'recording' && (
+            <video controls preload="none" data-media aria-label={`${project.title} recording`} data-src={spec.src}>
+              {spec.captions && <track kind="captions" srclang="en" label="English" src={spec.captions} default />}
+            </video>
+          )}
+          {kind === 'embed' && <iframe title={spec.title} data-media data-src={embedUrl} loading="lazy"></iframe>}
+        </div>
+        <div class="demo-failed" data-failed hidden role="alert">
+          <p>The demo did not load.</p>
+          <p>{spec.description}</p>
+        </div>
+      </>
+    )}
+  </div>
+  {kind === 'embed' && <p class="demo-links"><a href={embedUrl} target="_blank" rel="noopener">Open full screen<span class="visually-hidden"> (opens in a new tab)</span></a></p>}
+  {kind === 'recording' && (
+    <>
+      <p class="demo-links"><button type="button" class="demo-pause" data-pause hidden>Pause</button></p>
+      <details class="demo-transcript">
+        <summary>Transcript</summary>
+        <p>{spec.transcript}</p>
+      </details>
+    </>
+  )}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.demo-block[data-demo]:not([data-demo="placeholder"])').forEach((block) => {
+    const start = block.querySelector<HTMLButtonElement>('[data-start]');
+    const poster = block.querySelector<HTMLElement>('[data-poster]');
+    const live = block.querySelector<HTMLElement>('[data-live]');
+    const failed = block.querySelector<HTMLElement>('[data-failed]');
+    const media = block.querySelector<HTMLVideoElement | HTMLIFrameElement>('[data-media]');
+    const pause = block.querySelector<HTMLButtonElement>('[data-pause]');
+    if (!start || !poster || !live || !media) return;
+    const fail = () => { live.hidden = true; if (failed) { failed.hidden = false; } poster.hidden = false; start.hidden = true; };
+    start.addEventListener('click', () => {
+      poster.hidden = true;
+      live.hidden = false;
+      media.addEventListener('error', fail, { once: true });
+      media.setAttribute('src', media.dataset.src ?? '');
+      if (media instanceof HTMLVideoElement) {
+        media.addEventListener('error', fail);
+        void media.play().catch(() => {});
+        if (pause) {
+          pause.hidden = false;
+          pause.addEventListener('click', () => { if (media.paused) { void media.play(); } else { media.pause(); } });
+          media.addEventListener('pause', () => { pause.textContent = 'Play'; });
+          media.addEventListener('play', () => { pause.textContent = 'Pause'; });
+        }
+        media.focus();
+      } else {
+        // An iframe gives no error event for a blocked page, so give up if it has not loaded in time.
+        const timer = setTimeout(fail, 10000);
+        media.addEventListener('load', () => clearTimeout(timer), { once: true });
+        media.focus();
+      }
+    });
+  });
+</script>
