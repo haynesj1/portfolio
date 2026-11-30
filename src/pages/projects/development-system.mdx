@@ -1,0 +1,68 @@
+---
+title: Development system
+---
+import ProjectPage from '../../components/ProjectPage.astro';
+
+<ProjectPage
+  slug="development-system"
+  promise="A system of scheduled AI sessions that turns written issues into reviewed, merged code across five projects, with a person approving only what needs one."
+>
+<div slot="what-it-is">
+
+An orchestrator watches the issue queue of five projects and starts an AI coding session for each ready issue. Each session builds on its own branch and opens one pull request. A shared merge gate then decides whether it merges alone or waits for me. It is for one person who wants to build several products at once without reading every line of every change.
+
+</div>
+
+<div slot="what-was-hard">
+
+**Where my attention went.** Between 5 and 27 November 2026 the gate held 181 pull requests for me, and I approved 172 of them. Median wait from request to approval was 38 minutes, but 36 waited over 12 hours. The system was producing work faster than one person could judge it.
+
+**Money, not code.** By 27 November the system had used 7,540 Actions minutes against 3,000 included. From 6 to 18 November it ran at 132 minutes a day; from 19 November, 518. Browser and emulator test suites on every push were about half of that, and the merge gate, billed a full minute for a nine-second job, was 22%.
+
+**Keeping work flowing.** A feature goes from vision to checklist to issue to build. Three of those handovers had no owner, so work stalled quietly.
+
+</div>
+
+<div slot="decisions">
+
+- **A gate that reports status, not a person watching.** Every pull request gets a `review-gate` commit status. Small, queued, non-pivotal changes outside protected paths merge on their own; others wait for a label only I can add. *Rejected:* approving everything by hand (53 of 59 merges on 13 November needed me), and approving nothing (a bad merge to the live site is the cost I will not take).
+- **A second session as a checker.** A large or sensitive change goes to a separate, stronger session that judges it criterion by criterion against its issue. It may pass the change or send it back; when unsure, it must say so.
+- **The owner approves a spec by merging it.** Questions for me arrive as one numbered list with lettered options, so I answer in a line such as `1a 2b 3a`.
+- **Budget as a backstop, not a pace.** Builds hold at 4,500 minutes a month. I chose building the products over hitting a 2,000 to 3,000 target.
+- **Fewer, larger issues.** One full-size issue per checklist item instead of several small ones, because every pull request costs checks and sometimes an approval.
+
+</div>
+
+<div slot="how-i-know">
+
+Measured, not asserted. The reviews count every pull request opened from 5 November: 459 across eight repositories.
+
+| Figure | Value | True on |
+| --- | --- | --- |
+| Pull requests held for approval | 181, of which 172 approved | 27 Nov 2026 |
+| Share of app pull requests needing me | 80%, then 65% | 20 to 22 Nov, then 23 to 27 Nov |
+| Same share, replayed with agreed changes | about 42% | 27 Nov 2026 |
+| Merges needing approval, before the safe tier | 53 of 59 | 13 Nov 2026 |
+| Actions minutes used | 7,540 of 3,000 included | 27 Nov 2026 |
+| Daily minutes, before and after 19 Nov | 132, then 518 | 18 and 26 Nov 2026 |
+| Merged pull requests with a late "approval predates" status | 19, none merged wrongly | 27 Nov 2026 |
+
+The replay is a replay, not a forecast: the earlier one predicted 29% and reality was 65%. The reviews also list what they did not verify.
+
+</div>
+
+<div slot="what-went-wrong">
+
+- **The money ran out.** GitHub stopped starting jobs in the private repositories, so even the merge gate failed within seconds. *What changed:* heavy suites left pull requests for nightly or three-day schedules; the gate moved to my own machine; the dispatcher now holds new builds near the monthly line.
+- **Work stalled without anyone noticing.** The checklist was written once and never updated: 44 items read "no issue" though about 13 had one. Every spec still said "draft". Thirteen sized issues sat without `ready`, and 480 of 851 planner checks were skipped waiting on one open issue. *What changed:* the checklist link is derived from issue text, a spec counts as approved only when its status says so, and the planner may mark its own issues ready.
+- **Approvals were wasted.** 13 were given twice because a new commit voided them, 5 sat unmerged for over an hour, and 41 pull requests were marked as needing a person, about 18 for something that was not a decision. *What changed:* shared files stopped needing approval, and a stuck item now gets a second look from a stronger session first.
+- **Still missing.** A checklist item is done when its issues say so, not when a test passes on the main branch. The planned AI user-tester is not built. I cannot yet tell my own clicks from those of a session on my machine; only a written rule stops that.
+
+</div>
+
+<div slot="code-and-links">
+
+The orchestrating repository is private, so there is no code link yet. Every figure above comes from its written reviews and decision records, which I check before publishing. I will add public excerpts here once I have chosen which are safe to show.
+
+</div>
+</ProjectPage>
