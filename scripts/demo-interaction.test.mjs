@@ -13,7 +13,12 @@ const shell = (inner, kind) => `<!doctype html><html lang="en"><body>
 ${kind === 'recording' ? '<button type="button" data-pause hidden>Pause</button>' : ''}</div></body></html>`;
 
 let browser;
-const launch = () => chromium.launch(existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium', args: ['--no-sandbox'] } : {});
+// Browser lookup: CHROME_PATH, then the sandbox's Chromium, then system Chrome (present on the CI runner), then Playwright's own download.
+const candidates = [process.env.CHROME_PATH, '/opt/pw-browsers/chromium', '/usr/bin/google-chrome', '/usr/bin/chromium'].filter(Boolean);
+const launch = () => {
+  const executablePath = candidates.find((p) => existsSync(p));
+  return chromium.launch(executablePath ? { executablePath, args: ['--no-sandbox'] } : { args: ['--no-sandbox'] });
+};
 async function open(html, timeout = 10000) {
   browser ??= await launch();
   const page = await browser.newPage();
