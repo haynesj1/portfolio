@@ -2,6 +2,8 @@
 // A project's `demoSpec` in src/data/projects.mjs is null until the owner supplies a demo, or one of:
 //   { kind: 'recording', poster?, src, captions?, transcript, description }
 //   { kind: 'embed', poster?, url, title, description }
+// An embedded page must tell the block it is running: parent.postMessage({ type: 'demo-ready' }, '*') once it has started.
+// Without that message within 10 s the block shows the failure message (src/demo-client.mjs).
 export const DEMO_KINDS = ['recording', 'embed'];
 
 // Which block to show: 'placeholder' (no usable demo yet), 'recording' or 'embed'.

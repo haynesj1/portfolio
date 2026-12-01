@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 
-const code = readFileSync(new URL('../src/demo-client.mjs', import.meta.url), 'utf8').replace('export function', 'function').replace('export const', 'const');
+const code = readFileSync(new URL('../src/demo-client.mjs', import.meta.url), 'utf8').replace('export function', 'function').replaceAll('export const', 'const');
 const shell = (inner, kind) => `<!doctype html><html lang="en"><body>
 <div class="demo-block" data-demo="${kind}"><div class="demo-frame">
 <div data-poster><button type="button" data-start>Start</button></div>
@@ -27,7 +27,9 @@ async function open(html, timeout = 10000) {
     const url = route.request().url();
     if (url.startsWith('about:') || url.startsWith('data:')) return route.continue();
     requests.push(url);
-    if (url.includes('ok-embed')) return route.fulfill({ contentType: 'text/html', body: '<p>demo</p>' });
+    const readyPage = "<p>demo</p><script>parent.postMessage({ type: 'demo-ready' }, '*')</script>";
+    if (url.includes('ok-embed')) return route.fulfill({ contentType: 'text/html', body: readyPage });
+    if (url.includes('error-page')) return route.fulfill({ status: 404, contentType: 'text/html', body: '<p>Not found</p>' }); // loads, but is not the demo
     if (url.includes('blocked')) return; // never answers, so the frame never loads
     return route.abort();
   });
@@ -48,6 +50,36 @@ test('embed: nothing is requested until Enter on the button, then the frame load
   assert.equal(await page.isVisible('[data-live]'), true);
   await page.waitForTimeout(300);
   assert.equal(await page.isHidden('[data-failed]'), true);
+  await page.close();
+});
+test('embed: stays up after the time limit once the page has said it is ready', async () => {
+  const { page } = await open(shell('<iframe title="T" data-media data-src="https://example.test/ok-embed"></iframe>', 'embed'), 500);
+  await page.click('[data-start]');
+  await page.waitForTimeout(1200);
+  assert.equal(await page.isHidden('[data-failed]'), true);
+  assert.equal(await page.isVisible('[data-live]'), true);
+  await page.close();
+});
+test('embed: an error page that finishes loading still shows the failure state', async () => {
+  const { page } = await open(shell('<iframe title="T" data-media data-src="https://example.test/error-page"></iframe>', 'embed'), 500);
+  const loaded = page.evaluate(() => new Promise((resolve) => document.querySelector('iframe').addEventListener('load', resolve, { once: true })));
+  await page.click('[data-start]');
+  await loaded; // the frame's load event fired, and must not count as success
+  await page.waitForSelector('[data-failed]:not([hidden])', { timeout: 3000 });
+  assert.equal(await page.isHidden('[data-live]'), true);
+  await page.close();
+});
+test('embed: a request that is refused shows the failure state', async () => {
+  const { page } = await open(shell('<iframe title="T" data-media data-src="https://example.test/refused"></iframe>', 'embed'), 500);
+  await page.click('[data-start]');
+  await page.waitForSelector('[data-failed]:not([hidden])', { timeout: 3000 });
+  await page.close();
+});
+test('embed: a ready message that does not come from the frame does not count', async () => {
+  const { page } = await open(shell('<iframe title="T" data-media data-src="https://example.test/error-page"></iframe>', 'embed'), 800);
+  await page.click('[data-start]');
+  await page.evaluate(() => window.postMessage({ type: 'demo-ready' }, '*')); // from the page itself, not the frame
+  await page.waitForSelector('[data-failed]:not([hidden])', { timeout: 3000 });
   await page.close();
 });
 test('embed: Space also starts it', async () => {
