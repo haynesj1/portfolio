@@ -7,7 +7,12 @@ export const STATUS_URL = 'https://raw.githubusercontent.com/haynesj1/portfolio/
 export const STALE_DAYS = 14;
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
-const isDate = (s) => typeof s === 'string' && ISO.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`));
+// Rejects impossible calendar dates such as 2026-11-31 (Date.parse would roll them over).
+const isDate = (s) => {
+  if (typeof s !== 'string' || !ISO.test(s)) return false;
+  const t = Date.parse(`${s}T00:00:00Z`);
+  return !Number.isNaN(t) && new Date(t).toISOString().slice(0, 10) === s;
+};
 const days = (iso) => Date.parse(`${iso}T00:00:00Z`) / 86400000;
 
 // Checks parsed JSON against the spec's shape. Returns { ok: true, byId } or { ok: false, reason }.

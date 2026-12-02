@@ -50,6 +50,8 @@ test('malformed shapes are rejected', () => {
     { version: 1, generated: '2026-12-01', projects: [{ id: 'clear80', percent: '50', updated: '2026-11-30' }] },
     { version: 1, generated: '2026-12-01', projects: [{ id: 'clear80', percent: 50 }] },
     { version: 1, generated: '2026-12-01', projects: [{ id: 'clear80', updated: '2026-13-45' }] },
+    { version: 1, generated: '2026-12-01', projects: [{ id: 'clear80', updated: '2026-11-31' }] },
+    { version: 1, generated: '2026-02-30', projects: [] },
   ];
   for (const b of bad) assert.equal(validateStatus(b, ids, '2026-12-02').ok, false, JSON.stringify(b));
 });
