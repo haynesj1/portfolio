@@ -38,6 +38,7 @@ main > * { max-width: 65ch; }
 .project h1 { margin-bottom: 0.25rem; overflow-wrap: anywhere; }
 .project .promise { margin-top: 0; color: var(--muted); }
 .project .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.status-line { font-size: 0.9rem; }
 .chip { display: inline-block; padding: 0 0.6rem; border: 1px solid var(--muted); border-radius: 1rem; font-size: 0.85rem; }
 .placeholder { color: var(--muted); font-style: italic; }
 .toc { border: 1px solid var(--rule); border-radius: 0.5rem; padding: 0 0.75rem; }
