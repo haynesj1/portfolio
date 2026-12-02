@@ -1,14 +1,15 @@
 // The one list of projects: it fixes their order, their routes, the kind of demo each page
 // will carry and whether a code link is allowed (specs/information-architecture.md, sections 2 and 4).
 // `codeUrl` stays null until the owner supplies a public link; a private project never has one.
+// `status` and `updated` are fixed placeholders until the build-time status issue replaces them.
 // Wording is deliberately absent: each page shows placeholder text until the owner supplies it.
 export const PROJECTS = [
-  { slug: 'london-living', title: 'London Living', demo: 'live embed', codeAllowed: true, codeUrl: null },
-  { slug: 'the-island', title: 'The Island', demo: 'recording and audio excerpt', codeAllowed: true, codeUrl: null },
-  { slug: 'goals-assistant', title: 'Goals Assistant', demo: 'recording', codeAllowed: false, codeUrl: null },
-  { slug: 'kindle-daily', title: 'Kindle Daily', demo: 'recording', codeAllowed: true, codeUrl: null },
-  { slug: 'clear80', title: 'Clear80', demo: 'recording', codeAllowed: false, codeUrl: null },
-  { slug: 'development-system', title: 'Development system', demo: 'recording', codeAllowed: true, codeUrl: null },
+  { slug: 'london-living', status: 'In build', updated: '2026-11-27', title: 'London Living', demo: 'live embed', codeAllowed: true, codeUrl: null },
+  { slug: 'the-island', status: 'In build', updated: '2026-11-27', title: 'The Island', demo: 'recording and audio excerpt', codeAllowed: true, codeUrl: null },
+  { slug: 'goals-assistant', status: 'In build', updated: '2026-11-27', title: 'Goals Assistant', demo: 'recording', codeAllowed: false, codeUrl: null },
+  { slug: 'kindle-daily', status: 'In build', updated: '2026-11-27', title: 'Kindle Daily', demo: 'recording', codeAllowed: true, codeUrl: null },
+  { slug: 'clear80', status: 'In build', updated: '2026-11-27', title: 'Clear80', demo: 'recording', codeAllowed: false, codeUrl: null },
+  { slug: 'development-system', status: 'In build', updated: '2026-11-27', title: 'Development system', demo: 'recording', codeAllowed: true, codeUrl: null },
 ];
 
 // The six sections of a case study, in the spec's fixed order (section 7).
@@ -34,4 +35,11 @@ export function nextProject(slug) {
 // The link shown for code: only when the project allows one and the data gives one.
 export function codeLink(project) {
   return project.codeAllowed && project.codeUrl ? project.codeUrl : null;
+}
+
+// "27 November 2026" from an ISO date, with no time-zone surprises.
+export function formatDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number);
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  return `${d} ${months[m - 1]} ${y}`;
 }

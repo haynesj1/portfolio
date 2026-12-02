@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PROJECTS, CASE_STUDY_SECTIONS, nextProject, codeLink } from '../src/data/projects.mjs';
+import { PROJECTS, CASE_STUDY_SECTIONS, nextProject, codeLink, formatDate } from '../src/data/projects.mjs';
 
 test('six projects in the spec order', () => {
   assert.deepEqual(PROJECTS.map((p) => p.slug), ['london-living', 'the-island', 'goals-assistant', 'kindle-daily', 'clear80', 'development-system']);
@@ -21,3 +21,8 @@ test('next project wraps to the first', () => {
   assert.equal(nextProject('development-system').slug, 'london-living');
 });
 test('case study has six sections', () => assert.equal(CASE_STUDY_SECTIONS.length, 6));
+test('formatDate gives a human-readable date, including the month-table boundaries', () => {
+  assert.equal(formatDate('2026-11-27'), '27 November 2026');
+  assert.equal(formatDate('2027-01-05'), '5 January 2027');
+  assert.equal(formatDate('2026-12-31'), '31 December 2026');
+});
