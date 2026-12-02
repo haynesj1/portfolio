@@ -38,6 +38,7 @@ main > * { max-width: 65ch; }
 .project h1 { margin-bottom: 0.25rem; overflow-wrap: anywhere; }
 .project .promise { margin-top: 0; color: var(--muted); }
 .project .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+.status-line { font-size: 0.9rem; }
 .chip { display: inline-block; padding: 0 0.6rem; border: 1px solid var(--muted); border-radius: 1rem; font-size: 0.85rem; }
 .demo-slot { aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; padding: 1rem; text-align: center; border: 1px dashed var(--muted); border-radius: 0.5rem; }
 @media (min-width: 40rem) { .demo-slot { aspect-ratio: 16 / 10; } }

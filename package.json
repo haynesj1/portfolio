@@ -12,7 +12,7 @@
     "preview": "astro preview",
     "smoke": "node scripts/smoke.mjs",
     "quality": "node scripts/quality.mjs",
-    "test": "node --test scripts/*.test.mjs"
+    "test": "node --test scripts/*.test.mjs tests/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

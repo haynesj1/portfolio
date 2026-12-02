@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import { CASE_STUDY_SECTIONS, codeLink, nextProject, projectBySlug } from '../data/projects.mjs';
+import { getProject } from '../lib/projects-status.mjs';
+import { statusLine } from '../lib/status.mjs';
 
 // One template for every project page. `project` is a data entry; `synthetic` marks the fixture page.
 const { project: given, slug, synthetic = false } = Astro.props;
-const project = given ?? projectBySlug(slug);
+const project = given ?? (await getProject(slug)) ?? projectBySlug(slug);
 const next = nextProject(project.slug);
 const code = codeLink(project);
 const hasContact = Object.keys(import.meta.glob('/src/pages/contact{.astro,.mdx,.md,/index.*}')).length > 0;
@@ -17,6 +19,7 @@ const placeholder = synthetic ? 'Synthetic fixture text.' : 'Placeholder: wordin
       <p class="promise">{synthetic ? 'Synthetic one-line promise for the template fixture.' : 'Placeholder: one-line promise to be supplied.'}</p>
       <p class="meta">
         <span class="chip">In build</span>
+        {project.updated && <span class="status-line">{statusLine(project)}</span>}
         {code && <a href={code}>Code</a>}
       </p>
     </header>
