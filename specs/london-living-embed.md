@@ -79,7 +79,7 @@ Building the embed (a separate issue), the demo block shared by the other five p
 
 ## 11. Owner decisions
 
-The owner gave these answers on 2 December 2026, in the issue "Questions for Jordan: specs/london-living-embed.md" (#47). Each was the recommended option. The options not chosen are kept in one line for the record.
+The owner gave these answers on 2 December 2026, in the questions issue (#47). Each was the recommended option. The options not chosen are kept in one line for the record.
 
 1. **Where the live app is hosted. Decided: on Cloudflare's free address first, moving to a subdomain of the owner's own domain once chosen.** Not chosen: waiting for the custom domain before showing any live embed; hosting somewhere else.
 2. **What the visitor sees when the embed starts. Decided: the app opened on a fixed sample buyer profile, so results appear straight away.** Not chosen: the blank quiz; a choice of both.
