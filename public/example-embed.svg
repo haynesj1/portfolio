@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" role="img" aria-label="Synthetic example demo">
+  <rect width="160" height="100" fill="#f3f3f3"/>
+  <text x="80" y="46" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#1b1b1b">Example embed</text>
+  <text x="80" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="6" fill="#4a4a4a">Synthetic fixture, not a real demo</text>
+  <script>if (window.parent !== window) window.parent.postMessage({ type: 'demo-ready' }, window.location.origin);</script>
+</svg>
