@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { contactLinks } from '../data/site.mjs';
+
+const links = contactLinks();
+if (links.length === 0) {
+  console.warn('[warn] src/data/site.mjs has no email or LinkedIn address: /contact/ has no way to get in touch.');
+}
+---
+<Base title="Contact">
+  <h1>Contact</h1>
+  {links.length > 0 ? (
+    <ul>
+      {links.map((l) => <li>{l.label}: <a href={l.href}>{l.text}</a></li>)}
+    </ul>
+  ) : (
+    <p>No contact details have been set up yet.</p>
+  )}
+</Base>
