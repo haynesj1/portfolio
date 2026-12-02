@@ -1,0 +1,51 @@
+---
+import { demoState, demoButtonLabel, safeEmbedUrl } from '../demo.mjs';
+// The demo block: a poster first; nothing loads until the visitor asks.
+const { project, spec = project.demoSpec, synthetic = false } = Astro.props;
+const state = demoState(spec);
+const embedUrl = state === 'embed' ? safeEmbedUrl(spec.url) : null;
+const kind = embedUrl || state === 'recording' ? state : 'placeholder';
+---
+<div class="demo-block" data-demo={kind}>
+  <div class="demo-frame">
+    {kind === 'placeholder' ? (
+      <div class="demo-poster">
+        <p class="placeholder">Placeholder: demo ({project.demo}) to come.</p>
+      </div>
+    ) : (
+      <>
+        <div class="demo-poster" data-poster>
+          {spec.poster && <img src={spec.poster} alt="" width="1600" height="1000" />}
+          <p class="demo-name">{synthetic ? 'Synthetic demo' : project.title}</p>
+          <button type="button" class="demo-start" data-start>{demoButtonLabel(kind)}<span class="visually-hidden"> for {project.title}</span></button>
+        </div>
+        <div class="demo-live" data-live hidden>
+          {kind === 'recording' && (
+            <video controls preload="none" data-media aria-label={`${project.title} recording`} data-src={spec.src}>
+              {spec.captions && <track kind="captions" srclang="en" label="English" src={spec.captions} default />}
+            </video>
+          )}
+          {kind === 'embed' && <iframe title={spec.title} data-media data-src={embedUrl} loading="lazy"></iframe>}
+        </div>
+        <div class="demo-failed" data-failed hidden role="alert">
+          <p>The demo did not load.</p>
+          <p>{spec.description}</p>
+        </div>
+      </>
+    )}
+  </div>
+  {kind === 'embed' && <p class="demo-links"><a href={embedUrl} target="_blank" rel="noopener">Open full screen<span class="visually-hidden"> (opens in a new tab)</span></a></p>}
+  {kind === 'recording' && (
+    <>
+      <p class="demo-links"><button type="button" class="demo-pause" data-pause hidden>Pause</button></p>
+      <details class="demo-transcript">
+        <summary>Transcript</summary>
+        <p>{spec.transcript}</p>
+      </details>
+    </>
+  )}
+</div>
+<script>
+  import { initDemo } from '../demo-client.mjs';
+  document.querySelectorAll<HTMLElement>('.demo-block[data-demo]:not([data-demo="placeholder"])').forEach((block) => initDemo(block));
+</script>
