@@ -1,10 +1,12 @@
 // Smoke check: run after `npm run build`. Verifies expected routes were generated.
 import { readFileSync, existsSync } from 'node:fs';
-import { brokenLinks } from './links.mjs';
+import { brokenLinks, frameLinks } from './links.mjs';
 
 const checks = [
   ['dist/index.html', 'Portfolio'],
   ['dist/example-project/index.html', 'synthetic fixture'],
+  ['dist/about/index.html', '<h1>About</h1>'],
+  ['dist/contact/index.html', '<h1>Contact</h1>'],
   ...['london-living', 'the-island', 'goals-assistant', 'kindle-daily', 'clear80', 'development-system']
     .map((s) => [`dist/projects/${s}/index.html`, 'In build']),
 ];
@@ -25,6 +27,12 @@ for (const [file, text] of checks) {
   }
   const broken = brokenLinks(html);
   if (broken.length) { console.error(`${file}: navigation or footer links with no built page: ${broken.join(', ')}`); failed = true; continue; }
+  if (!frameLinks(html).includes('/contact/')) {
+    console.error(`${file}: no link to /contact/ in the navigation or footer`); failed = true; continue;
+  }
+  if (!/<footer\b[\s\S]*?href="\/contact\/"[\s\S]*?<\/footer>/.test(html)) {
+    console.error(`${file}: footer does not link to /contact/`); failed = true; continue;
+  }
   console.log(`ok ${file}`);
 }
 process.exit(failed ? 1 : 0);

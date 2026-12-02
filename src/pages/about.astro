@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { Content, frontmatter } from '../content/about.md';
+
+if (frontmatter.placeholder) {
+  console.warn('[placeholder] src/content/about.md is still a placeholder: the owner must supply the about text.');
+}
+---
+<Base title="About">
+  <h1>About</h1>
+  <Content />
+  <p><a href="/contact/">Get in touch</a></p>
+</Base>
