@@ -1,8 +1,8 @@
-Status: decided by the owner, 2 December 2026 (#47); not yet approved
+Status: approved by the owner, on merge of the pull request that carries this line (opened 5 December 2026); his answers of 2 December 2026 (#47) are in section 11
 
 # London Living live embed
 
-*The owner answered the four open questions on 2 December 2026 (#47); section 11 records them and no question is open. Waiting for the owner's approval. Judged against `docs/vision.md` and `specs/information-architecture.md` (approved), sections 4, 6 and 11.*
+*The owner answered the four open questions on 2 December 2026 (#47); section 11 records them and no question is open. His merge of the pull request that set the status line to approved is the approval. Judged against `docs/vision.md` and `specs/information-architecture.md` (approved), sections 4, 6 and 11.*
 
 ## 1. Goal
 
