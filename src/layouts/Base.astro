@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import motionScript from '../motion-script.js?raw';
 import { NAV_ITEMS, routesFromFiles, visibleItems } from '../navigation.mjs';
 
 // Works for .astro pages (title prop) and .mdx pages (frontmatter title).
@@ -15,6 +16,8 @@ const contact = nav.find((i) => i.label === 'Contact');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
+    <script is:inline set:html={motionScript}></script>
+    <noscript><style>.motion-toggle{display:none}</style></noscript>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -25,6 +28,7 @@ const contact = nav.find((i) => i.label === 'Contact');
             {nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
           </ul>
         </nav>
+        <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Reduce motion</button>
       </div>
     </header>
     <main id="main"><slot /></main>
