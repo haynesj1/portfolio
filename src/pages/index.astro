@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { PROJECTS } from '../data/projects.mjs';
+import { getProjects } from '../lib/projects-status.mjs';
+const projects = await getProjects();
 const hasContact = Object.keys(import.meta.glob('/src/pages/contact{.astro,.mdx,.md,/index.*}')).length > 0;
 ---
 <Base title="Portfolio">
@@ -12,7 +13,7 @@ const hasContact = Object.keys(import.meta.glob('/src/pages/contact{.astro,.mdx,
   <section id="projects" class="projects" aria-labelledby="projects-h">
     <h2 id="projects-h">Projects</h2>
     <ul class="cards">
-      {PROJECTS.map((p, i) => <ProjectCard project={p} featured={i === 0} first={i === 0} />)}
+      {projects.map((p, i) => <ProjectCard project={p} featured={i === 0} first={i === 0} />)}
     </ul>
   </section>
   <p class="how-i-work placeholder">Placeholder: a short line on how I work. <a href="/projects/development-system/">How this was built</a></p>

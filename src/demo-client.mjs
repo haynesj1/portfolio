@@ -8,9 +8,28 @@ export function initDemo(block, timeoutMs = EMBED_TIMEOUT_MS) {
   const live = block.querySelector('[data-live]');
   const failed = block.querySelector('[data-failed]');
   const media = block.querySelector('[data-media]');
+  const loading = block.querySelector('[data-loading]');
+  const recPlay = block.querySelector('[data-recording-play]');
+  const recVideo = block.querySelector('[data-recording]');
   const pause = block.querySelector('[data-pause]');
   if (!start || !poster || !live || !media) return;
-  const fail = () => { live.hidden = true; if (failed) failed.hidden = false; poster.hidden = false; start.hidden = true; };
+  // On failure the frame is replaced at the same size by the failure state (for an embed: the recording poster, a sentence and the full-screen link).
+  const fail = () => {
+    live.hidden = true;
+    if (loading) loading.hidden = true;
+    if (failed) failed.hidden = false;
+    poster.hidden = media.tagName === 'IFRAME' && !!failed;
+    start.hidden = true;
+  };
+  if (recPlay && recVideo) {
+    recPlay.addEventListener('click', () => {
+      recPlay.hidden = true;
+      recVideo.hidden = false;
+      recVideo.setAttribute('src', recVideo.dataset.src ?? '');
+      void recVideo.play().catch(() => {});
+      recVideo.focus();
+    });
+  }
   start.addEventListener('click', () => {
     poster.hidden = true;
     live.hidden = false;
@@ -33,6 +52,7 @@ export function initDemo(block, timeoutMs = EMBED_TIMEOUT_MS) {
       const ready = (event) => {
         if (event.source !== media.contentWindow || event.origin !== expected || event.data?.type !== READY_MESSAGE) return;
         clearTimeout(timer);
+        if (loading) loading.hidden = true;
         window.removeEventListener('message', ready);
       };
       const timer = setTimeout(() => { window.removeEventListener('message', ready); fail(); }, timeoutMs);

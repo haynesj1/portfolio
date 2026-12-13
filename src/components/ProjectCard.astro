@@ -1,6 +1,6 @@
 ---
 import placeholder from '../assets/card-placeholder.webp';
-import { formatDate } from '../data/projects.mjs';
+import { statusLine } from '../lib/status.mjs';
 
 // One card is one link to the project page. Wording is a marked placeholder until the owner supplies it.
 const { project, featured = false, first = false } = Astro.props;
@@ -13,7 +13,7 @@ const { project, featured = false, first = false } = Astro.props;
       <span class="promise placeholder">Placeholder: one-line promise to be supplied.</span>
       <span class="card-meta">
         <span class="chip">{project.status}</span>
-        <span>Updated <time datetime={project.updated}>{formatDate(project.updated)}</time></span>
+        <span class="status-line">{statusLine(project)}</span>
       </span>
     </span>
   </a>
