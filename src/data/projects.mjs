@@ -1,3 +1,5 @@
+import { LONDON_LIVING_URL, LONDON_LIVING_RECORDING } from './london-living.mjs';
+
 // The one list of projects: it fixes their order, their routes, the kind of demo each page
 // will carry and whether a code link is allowed (specs/information-architecture.md, sections 2 and 4).
 // `codeUrl` stays null until the owner supplies a public link; a private project never has one.
@@ -5,7 +7,7 @@
 // `status` and `updated` are fixed placeholders until the build-time status issue replaces them.
 // Wording is deliberately absent: each page shows placeholder text until the owner supplies it.
 export const PROJECTS = [
-  { slug: 'london-living', status: 'In build', updated: '2026-11-27', title: 'London Living', demo: 'live embed', codeAllowed: true, codeUrl: null, demoSpec: null },
+  { slug: 'london-living', status: 'In build', updated: '2026-11-27', title: 'London Living', demo: 'live embed', codeAllowed: true, codeUrl: null, demoSpec: { kind: 'embed', url: LONDON_LIVING_URL, title: 'London Living, live demo on a sample buyer profile', description: 'London Living, shown on a sample buyer profile.', buttonLabel: 'Start the demo', recording: LONDON_LIVING_RECORDING } },
   { slug: 'the-island', status: 'In build', updated: '2026-11-27', title: 'The Island', demo: 'recording and audio excerpt', codeAllowed: true, codeUrl: null, demoSpec: null },
   { slug: 'goals-assistant', status: 'In build', updated: '2026-11-27', title: 'Goals Assistant', demo: 'recording', codeAllowed: false, codeUrl: null, demoSpec: null },
   { slug: 'kindle-daily', status: 'In build', updated: '2026-11-27', title: 'Kindle Daily', demo: 'recording', codeAllowed: true, codeUrl: null, demoSpec: null },
