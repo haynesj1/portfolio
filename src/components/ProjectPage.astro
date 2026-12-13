@@ -6,7 +6,7 @@ import { getProject } from '../lib/projects-status.mjs';
 import { statusLine } from '../lib/status.mjs';
 
 // One template for every project page. `project` is a data entry; `synthetic` marks the fixture page.
-const { project: given, slug, synthetic = false } = Astro.props;
+const { project: given, slug, synthetic = false, promise } = Astro.props;
 const project = given ?? (await getProject(slug)) ?? projectBySlug(slug);
 const next = nextProject(project.slug);
 const code = codeLink(project);
@@ -17,7 +17,7 @@ const placeholder = synthetic ? 'Synthetic fixture text.' : 'Placeholder: wordin
   <article class="project">
     <header>
       <h1>{project.title}</h1>
-      <p class="promise">{synthetic ? 'Synthetic one-line promise for the template fixture.' : 'Placeholder: one-line promise to be supplied.'}</p>
+      <p class="promise">{promise ?? (synthetic ? 'Synthetic one-line promise for the template fixture.' : 'Placeholder: one-line promise to be supplied.')}</p>
       <p class="meta">
         <span class="chip">In build</span>
         {project.updated && <span class="status-line">{statusLine(project)}</span>}
@@ -41,7 +41,7 @@ const placeholder = synthetic ? 'Synthetic fixture text.' : 'Placeholder: wordin
       {CASE_STUDY_SECTIONS.map((s) => (
         <section id={s.id} aria-labelledby={`${s.id}-h`}>
           <h3 id={`${s.id}-h`}>{s.title}</h3>
-          <p class="placeholder">{placeholder}</p>
+          {Astro.slots.has(s.id) ? <slot name={s.id} /> : <p class="placeholder">{placeholder}</p>}
         </section>
       ))}
     </section>
