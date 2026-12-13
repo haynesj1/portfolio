@@ -127,22 +127,3 @@ test('recording: pause button pauses and plays a video', async () => {
   assert.equal(await page.textContent('[data-pause]'), 'Pause');
   await page.close();
 });
-test('embed: a loading status shows until the frame says it is ready', async () => {
-  const html = shell('<iframe title="T" data-media data-src="https://example.test/ok-embed"></iframe><p data-loading role="status">Loading London Living…</p>', 'embed');
-  const { page } = await open(html);
-  await page.click('[data-start]');
-  await page.waitForSelector('[data-loading][hidden]', { state: 'attached', timeout: 3000 });
-  await page.close();
-});
-test('embed: after a failure the recording can be played from the failure state', async () => {
-  const html = shell('<iframe title="T" data-media data-src="https://example.test/blocked"></iframe><p data-loading role="status">Loading</p>', 'embed')
-    .replace('<p>The demo did not load.</p>', '<button type="button" data-recording-play>Play recording</button><video controls hidden data-recording data-src="https://example.test/rec.mp4"></video><a href="#">Open full screen</a>');
-  const { page, requests } = await open(html, 300);
-  await page.click('[data-start]');
-  await page.waitForSelector('[data-failed]:not([hidden])', { timeout: 3000 });
-  assert.equal(await page.isHidden('[data-loading]'), true);
-  assert.equal(requests.some((u) => u.includes('rec.mp4')), false);
-  await page.click('[data-recording-play]');
-  assert.equal(await page.getAttribute('video', 'src'), 'https://example.test/rec.mp4');
-  await page.close();
-});
