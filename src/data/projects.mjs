@@ -5,6 +5,7 @@ import { LONDON_LIVING_URL, LONDON_LIVING_RECORDING } from './london-living.mjs'
 // `codeUrl` stays null until the owner supplies a public link; a private project never has one.
 // `demoSpec` is null until a real demo exists (see src/demo.mjs for its shape).
 // `status` and `updated` are fixed placeholders until the build-time status issue replaces them.
+// `stack` and `dates` are optional strings the owner supplies per project; while absent, the page shows a placeholder.
 // Wording is deliberately absent: each page shows placeholder text until the owner supplies it.
 export const PROJECTS = [
   { slug: 'london-living', status: 'In build', updated: '2026-11-27', title: 'London Living', demo: 'live embed', codeAllowed: true, codeUrl: null, demoSpec: { kind: 'embed', url: LONDON_LIVING_URL, title: 'London Living, live demo on a sample buyer profile', description: 'London Living, shown on a sample buyer profile.', buttonLabel: 'Start the demo', recording: LONDON_LIVING_RECORDING } },
@@ -45,4 +46,16 @@ export function formatDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
   const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   return `${d} ${months[m - 1]} ${y}`;
+}
+
+// The two Facts-strip values for a page: the project's own text when supplied, otherwise a placeholder.
+// `supplied` tells the template whether to drop the `placeholder` class.
+export function factsFor(project, synthetic = false) {
+  const one = (value) => {
+    const text = typeof value === 'string' ? value.trim() : '';
+    return text
+      ? { text, supplied: true }
+      : { text: synthetic ? 'Synthetic fixture text.' : 'Placeholder: to be supplied.', supplied: false };
+  };
+  return { stack: one(project.stack), dates: one(project.dates) };
 }
