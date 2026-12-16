@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-15",
+  "generated": "2026-12-16",
   "projects": [
     {
       "id": "london-living",
@@ -10,17 +10,17 @@
     {
       "id": "the-island",
       "percent": 32,
-      "updated": "2026-12-14"
+      "updated": "2026-12-15"
     },
     {
       "id": "goals-assistant",
       "percent": 65,
-      "updated": "2026-12-14"
+      "updated": "2026-12-15"
     },
     {
       "id": "kindle-daily",
       "percent": 55,
-      "updated": "2026-12-14"
+      "updated": "2026-12-15"
     },
     {
       "id": "clear80",
