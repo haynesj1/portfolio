@@ -5,15 +5,22 @@ install: npm ci
 verify: npm ci && npm run build && npm run smoke
 # e2e, coverage, dead_code and mutation are filled in by later slices.
 
-# Agent-safe tier (portfolio-ops decision 0005): agent PRs for queued, non-pivotal issues merge without human-approved unless they touch a path below.
+# Agent-safe tier (portfolio-ops decision 0005): agent PRs for queued issues not marked as an item of the fixed list merge without human-approved unless they touch a path below.
 agent_safe: true
 agent_max_lines: 400
-# Trial (portfolio-ops decision 0017): a pull request held only by a pivotal_paths file goes to the stronger session's check, not to Jordan, when the issue it implements names a spec that is approved on the default branch. To turn it off, remove the next line.
-pivotal_spec_check: true
+# The checked tier: an agent PR that touches one of these needs a passing check of its head commit, or human-approved.
+# Screens are here: the check compares them with their spec and pictures (portfolio-ops decision 0026).
 sensitive_paths:
-  - astro.config.mjs # build and deploy configuration: a wrong change can break the live site
+  - src/layouts/Base.astro # screen: shared page shell that wraps every page
+  - src/pages/example-project.mdx # screen: the project page template (a synthetic fixture)
   - scripts/ # smoke, performance and accessibility checks that CI relies on; weakening them would hide regressions
+# The short list (portfolio-ops decision 0026): paths that carry an item of the fixed list. Always human-approved.
 pivotal_paths:
-  - src/pages/index.astro # the landing page: who the owner is, and the six project cards
-  - src/layouts/Base.astro # shared page shell that wraps every page (will carry navigation and the motion toggle)
-  - src/pages/example-project.mdx # the project page template: try it, then the case study
+  - src/pages/index.astro # L6: the landing page, who the owner is, and the six project cards
+  - src/content/about.md # L6: the about text, in Jordan's name
+  - src/pages/about.astro # L6: the about page
+  - src/pages/contact.astro # L6: how to reach Jordan
+  - src/data/site.mjs # L6, L4: values the owner sets, his contact details
+  - src/pages/projects/ # L6: the case studies, in Jordan's voice (unsure: kept for Jordan)
+  - src/data/projects.mjs # L6: the project texts (unsure: kept for Jordan)
+  - astro.config.mjs # L2: build and deploy configuration
