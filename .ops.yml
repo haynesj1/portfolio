@@ -24,3 +24,6 @@ pivotal_paths:
   - src/pages/projects/ # L6: the case studies, in Jordan's voice (unsure: kept for Jordan)
   - src/data/projects.mjs # L6: the project texts (unsure: kept for Jordan)
   - astro.config.mjs # L2: build and deploy configuration
+  - package.json  # L2: build and start commands
+  - src/data/london-living.mjs  # L2, L6: the live London Living embed and its text
+  - src/lib/status.mjs  # L6: the status shown for each project (unsure: kept for Jordan)
