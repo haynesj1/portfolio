@@ -1,31 +1,31 @@
 {
   "version": 1,
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "projects": [
     {
       "id": "london-living",
       "percent": 46,
-      "updated": "2026-12-16"
+      "updated": "2026-12-19"
     },
     {
       "id": "the-island",
-      "percent": 36,
+      "percent": 45,
       "updated": "2026-12-19"
     },
     {
       "id": "goals-assistant",
       "percent": 65,
-      "updated": "2026-12-16"
+      "updated": "2026-12-19"
     },
     {
       "id": "kindle-daily",
       "percent": 55,
-      "updated": "2026-12-16"
+      "updated": "2026-12-19"
     },
     {
       "id": "clear80",
-      "percent": 55,
-      "updated": "2026-12-16"
+      "percent": 48,
+      "updated": "2026-12-19"
     },
     {
       "id": "development-system",
