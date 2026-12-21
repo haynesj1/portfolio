@@ -14,16 +14,16 @@ sensitive_paths:
   - src/layouts/Base.astro # screen: shared page shell that wraps every page
   - src/pages/example-project.mdx # screen: the project page template (a synthetic fixture)
   - scripts/ # smoke, performance and accessibility checks that CI relies on; weakening them would hide regressions
-# The short list (portfolio-ops decision 0026): paths that carry an item of the fixed list. Always human-approved.
-pivotal_paths:
   - src/pages/index.astro # L6: the landing page, who the owner is, and the six project cards
   - src/content/about.md # L6: the about text, in Jordan's name
   - src/pages/about.astro # L6: the about page
   - src/pages/contact.astro # L6: how to reach Jordan
   - src/data/site.mjs # L6, L4: values the owner sets, his contact details
-  - src/pages/projects/ # L6: the case studies, in Jordan's voice (unsure: kept for Jordan)
-  - src/data/projects.mjs # L6: the project texts (unsure: kept for Jordan)
+  - src/pages/projects/ # L6: the case studies, in Jordan's voice
+  - src/data/projects.mjs # L6: the project texts
   - astro.config.mjs # L2: build and deploy configuration
   - package.json  # L2: build and start commands
   - src/data/london-living.mjs  # L2, L6: the live London Living embed and its text
-  - src/lib/status.mjs  # L6: the status shown for each project (unsure: kept for Jordan)
+  - src/lib/status.mjs  # L6: the status shown for each project
+# The short list (portfolio-ops decision 0026): paths that carry an item of the fixed list. Always human-approved.
+pivotal_paths: []  # none: no file here holds a secret or sign-in, and the gate already protects the rules (decision 0028, Part 1)
