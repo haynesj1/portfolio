@@ -1,0 +1,63 @@
+name: screens
+
+# Decision 0027, build 2 (issue #74): the site's core journey (docs/journeys/) followed on
+# localhost and photographed at 375 and 1280 px. Started by hand, or by the portfolio-ops
+# dispatcher on a pull request's branch, never on a schedule or a push. It reads the branch
+# and writes nothing to GitHub: its only output is one artifact with the pictures and the
+# results file, kept 14 days.
+#
+# scripts/journeys.mjs serves the built dist/ with `astro preview` on 127.0.0.1 and blocks
+# every request to any other host, so the pictures show only the branch's own build. Chrome
+# comes with the ubuntu-24.04 image, so no browser is downloaded. The repo is public, so the
+# run costs no minutes. scripts/journeys.test.mjs checks this file's shape.
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: "Head commit being checked; used only in the artifact's name"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screens-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screens:
+    name: screens
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: The core journey at 375 and 1280 px (installed Chrome, 127.0.0.1 only)
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node scripts/journeys.mjs
+
+      - name: Upload the pictures and the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.sha != '' && format('screens-{0}', inputs.sha) || 'screens' }}
+          path: |
+            test-results/screens/
+            test-results/screens-results.json
+          retention-days: 14

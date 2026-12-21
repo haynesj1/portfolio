@@ -3,6 +3,7 @@ app: portfolio
 web: true
 install: npm ci
 verify: npm ci && npm run build && npm run smoke
+e2e: npm run build && node scripts/journeys.mjs
 # e2e, coverage, dead_code and mutation are filled in by later slices.
 
 # Agent-safe tier (portfolio-ops decision 0005): agent PRs for queued issues not marked as an item of the fixed list merge without human-approved unless they touch a path below.
