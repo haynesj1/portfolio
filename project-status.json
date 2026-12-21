@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated": "2026-12-20",
+  "generated": "2026-12-21",
   "projects": [
     {
       "id": "london-living",
@@ -19,17 +19,17 @@
     },
     {
       "id": "kindle-daily",
-      "percent": 55,
-      "updated": "2026-12-19"
+      "percent": 45,
+      "updated": "2026-12-20"
     },
     {
       "id": "clear80",
-      "percent": 48,
-      "updated": "2026-12-19"
+      "percent": 39,
+      "updated": "2026-12-20"
     },
     {
       "id": "development-system",
-      "updated": "2026-12-19"
+      "updated": "2026-12-21"
     }
   ]
 }
