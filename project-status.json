@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "projects": [
     {
       "id": "london-living",
       "percent": 46,
-      "updated": "2026-12-22"
+      "updated": "2026-12-24"
     },
     {
       "id": "the-island",
@@ -24,12 +24,12 @@
     },
     {
       "id": "clear80",
-      "percent": 58,
-      "updated": "2026-12-23"
+      "percent": 61,
+      "updated": "2026-12-24"
     },
     {
       "id": "development-system",
-      "updated": "2026-12-23"
+      "updated": "2026-12-24"
     }
   ]
 }
