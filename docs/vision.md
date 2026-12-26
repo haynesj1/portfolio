@@ -2,7 +2,7 @@
 
 *Written from `docs/vision.json` by `renderVision` in portfolio-ops (`lib/vision.js`): change that file, never this one. A vision is changed only by Jordan, or at his word. Issues and pull requests are judged against it.*
 
-The owner's public portfolio site: six projects, each shown working, with its code and an honest case study of how it was built. One of the six is the AI development system that built the others.
+The owner's public portfolio site, a digital gallery that the visitor walks through: six projects, each shown working, with its code and an honest case study of how it was built. One of the six is the AI development system that built the others.
 
 ## Outcomes
 
@@ -12,9 +12,9 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 
 `land` · a user sees this
 
-**Why it matters:** Who it's for, first: a hiring manager, recruiter or senior engineer deciding whether to talk to the owner. They have two minutes, often on a phone, and want proof, not adjectives.
+**Why it matters:** Who it's for, first: a hiring manager, recruiter or senior engineer deciding whether to talk to the owner. They have two minutes, often on a phone, and want proof, not adjectives. The site is also for end users who are interested in using any of the apps, so it has non-technical elements.
 
-**The standard:** In five seconds, who the owner is and what kind of work this is (data, product and AI-assisted engineering).
+**The standard:** In five seconds, who the owner is and what kind of work this is (data, product and AI-assisted engineering). The opening shows the system building the apps: a dot for each pull request, the features each app builds into, and what a pull request was for when the visitor points at it. The owner's own voice goes with it. The visitor can slow it down and explore it, and is never trapped in it.
 
 **Reference:** not picked yet.
 
@@ -24,17 +24,17 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 2. [Maggie Appleton](https://maggieappleton.com/): The heading is not a job title but one sentence that says what Maggie makes and what about: visual essays on programming, design and anthropology.
 3. [Brian Lovin](https://brianlovin.com/): One plain sentence says the job, the city and the present work. No slogan and no list of skills.
 
-**Delivered by:** `landing`, `own-words`
+**Delivered by:** `landing`, `own-words`, `opening`
 
 **Proved by:** `docs/journeys/1-land.md`
 
-### 2. Scan: six project cards, each with a one-line promise, a visual and a status
+### 2. Scan: a home screen of six pictures, five apps and the system, each with a one-line promise and a status
 
 `scan` · a user sees this
 
 **Why it matters:** They have two minutes, often on a phone, and want proof, not adjectives.
 
-**The standard:** Six project cards, each with a one-line promise, a visual and a status. Project status fetched at build time (for example last update, milestone progress) so the site never goes stale.
+**The standard:** Six pictures on the home screen, one for each app and one for the system, each with a one-line promise and a status. Each is interactive, unique to its project and a way in to it. It introduces the project without giving everything away. The home screen is exciting and interactive without being overwhelming. Project status fetched at build time (for example last update, milestone progress) so the site never goes stale.
 
 **Reference:** not picked yet.
 
@@ -44,7 +44,7 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 2. [Sindre Sorhus, apps](https://sindresorhus.com/apps): Dozens of apps on one page, and each promise is a handful of words ("Copy unselectable text on screen"). Small labels beside it say free or paid, and on which device.
 3. [Maggie Appleton, The Garden](https://maggieappleton.com/garden): Each card says in words what kind of thing it is and how old it is ("Talk", "12 days ago"). That is enough to show that the page is kept up.
 
-**Delivered by:** `project-cards`, `live-project-status`, `status-refresh`
+**Delivered by:** `project-cards`, `live-project-status`, `status-refresh`, `gallery-home`
 
 **Proved by:** `docs/journeys/2-scan.md`
 
@@ -54,7 +54,7 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 
 **Why it matters:** Principle 1: Show, don't claim. Every claim has a working demo, a number or a link behind it. No skill bars, no buzzword clouds.
 
-**The standard:** Open a project and use it straight away: a live embed or a short recording, never a dead link. Six project pages, each with a live demo or recording, code links (where the repo is public) and a case study: London Living, The Island, Goals Assistant, Kindle Daily, Clear80, and the development system. London Living embedded live as the centrepiece demo.
+**The standard:** Open a project and use it straight away: an interactive part of the app, a live embed or a short recording, never a dead link. Each app has a "What it does" as part of the scroll, close to the app's own branding. Six project pages, each with a live demo or recording, code links (where the repo is public) and a case study: London Living, The Island, Goals Assistant, Kindle Daily, Clear80, and the development system. London Living embedded live as the centrepiece demo.
 
 **Reference:** not picked yet.
 
@@ -64,7 +64,7 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 2. [asciinema](https://asciinema.org/): A recording near the top of the page, with a still from it as its picture. One line beside it says what you can do: skip around, or pause to copy a command.
 3. [Things](https://culturedcode.com/things/): One sentence on what the app is, then "Watch Introduction Video". The film is one press away and comes before any list of features.
 
-**Delivered by:** `project-pages`, `try-project`, `project-recordings`, `london-living-embed`
+**Delivered by:** `project-pages`, `try-project`, `project-recordings`, `london-living-embed`, `app-rooms`
 
 **Proved by:** `docs/journeys/3-try.md`
 
@@ -72,9 +72,9 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 
 `understand` · a user sees this
 
-**Why it matters:** Who it's for, second: a peer or collaborator who wants to go deeper: how the data work was done, how the agents are kept safe, what went wrong and what was learned. Principle 4: Honest case studies. Each one names the trade-offs, the dead ends and what's still missing, as well as the wins.
+**Why it matters:** Who it's for, second: a peer or collaborator who wants to go deeper: how the data work was done, how the agents are kept safe, what went wrong and what was learned. Principle 4: Honest case studies. Each one names the trade-offs, the dead ends and what's still missing, as well as the wins. Potential employers see that these are data-driven applications that are considered and thought out.
 
-**The standard:** A case study that answers "what was hard, what did you decide, and how do you know it works?" in under five minutes, with links to code. Six project pages, each with a live demo or recording, code links (where the repo is public) and a case study: London Living, The Island, Goals Assistant, Kindle Daily, Clear80, and the development system.
+**The standard:** A case study that answers "what was hard, what did you decide, and how do you know it works?" in under five minutes, with links to code. Six project pages, each with a live demo or recording, code links (where the repo is public) and a case study: London Living, The Island, Goals Assistant, Kindle Daily, Clear80, and the development system. Each app also has a "How it works" as part of the scroll, where anything technical is shown rather than explained in text.
 
 **Reference:** not picked yet.
 
@@ -88,13 +88,13 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 
 **Proved by:** `docs/journeys/4-understand.md`
 
-### 5. "How this was built": a case study of the agent development system
+### 5. "How this was built": the agent development system, to explore from the home screen and in a case study
 
 `how-this-was-built` · a user sees this
 
-**Why it matters:** One of the six is the AI development system that built the others.
+**Why it matters:** One of the six is the AI development system that built the others. People who only want to look at the system itself can.
 
-**The standard:** "How this was built": a case study of the agent development system, drawn from its system reviews and metrics: what it automated, where people stayed in the loop, what broke.
+**The standard:** A more comprehensive version of an app's part of the site, opened from the system's own picture on the home screen. "How this was built": a case study of the agent development system, drawn from its system reviews and metrics: what it automated, where people stayed in the loop, what broke.
 
 **Reference:** not picked yet.
 
@@ -104,7 +104,7 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 2. [Sketch, first outage from AI-written code](https://blog.exe.dev/sketch/our-first-outage-from-llm-written-code): What broke: a short, dated story of one failure, the exact line of code that caused it, why the person reviewing missed it, and what the team changed.
 3. [Anthropic, multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system): It says what early versions did wrong, what people testing by hand found that the automatic checks missed, and what the system costs to run beside what it gains.
 
-**Delivered by:** `how-this-was-built`
+**Delivered by:** `how-this-was-built`, `system-room`
 
 **Proved by:** `docs/journeys/4-understand.md`
 
@@ -128,13 +128,13 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 
 **Proved by:** `docs/journeys/5-reach-out.md`
 
-### 7. Fast, accessible and quietly inventive
+### 7. Fast, accessible and inventive: an experience, like a digital gallery the visitor walks through
 
 `craft` · a user sees this
 
-**Why it matters:** The site is itself the first piece of evidence. It should be fast, accessible and quietly inventive, so a visitor has already formed a view of the owner's craft before reading a word. Principle 3: Motion with purpose. Interaction and animation explain something (how data flows, how an app reveals results); they never block reading. Everything respects `prefers-reduced-motion`, with a visible motion toggle.
+**Why it matters:** The site is itself the first piece of evidence. It should be fast, accessible and inventive, so a visitor has already formed a view of the owner's craft before reading a word. Principle 3: Motion with purpose. Interaction and animation explain something (how data flows, how an app reveals results); they never block reading. Everything respects `prefers-reduced-motion`, with a visible motion toggle.
 
-**The standard:** Principle 2: Performance is a feature. Budgets are requirements and checked in CI: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, on a mid-range phone. Quality bar: Lighthouse ≥ 90 on mobile for performance, accessibility and best practice; zero axe violations; no layout overflow at 375 px. Information architecture and visual concept agreed (spec plus a design-critique pass) before the case studies are written. Polish: the interactive touches go in last, once the content is solid.
+**The standard:** Principle 2: Performance is a feature. Budgets are requirements and checked in CI: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, on a mid-range phone. Quality bar: Lighthouse ≥ 90 on mobile for performance, accessibility and best practice; zero axe violations; no layout overflow at 375 px. Information architecture and visual concept agreed (spec plus a design-critique pass) before the case studies are written. The look is "Painted rooms": the wall takes a colour for each app.
 
 **Reference:** not picked yet.
 
@@ -154,7 +154,7 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 
 **Why it matters:** The site is itself the first piece of evidence.
 
-**The standard:** Live on a custom domain (Astro + MDX on Cloudflare), with the performance and accessibility budgets enforced in CI. Decision 1, domain: one personal domain, with apps on subdomains. The site goes live on Cloudflare's free address first and the domain is attached when the owner has chosen it; "live" in the done list still means the owner's own domain.
+**The standard:** Live on a custom domain (Astro + MDX on Cloudflare), with the performance and accessibility budgets enforced in CI. Decision 1, domain: one personal domain, with apps on subdomains. The site goes live on Cloudflare's free address first and the domain is attached when the owner has chosen it; "live" in the done list still means the owner's own domain. Before that, a development version is online as soon as possible, for the owner to send to others for feedback.
 
 **Reference:** not picked yet.
 
@@ -164,7 +164,7 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 2. [Anthony Fu, projects](https://antfu.me/projects): A short personal address, with small apps on their own names under it (handle.antfu.me, qrcode.antfu.me), all linked from one projects page.
 3. [Josh W. Comeau](https://www.joshwcomeau.com/): One name for everything: the blog is at the main address, and whimsy.joshwcomeau.com is a course on it.
 
-**Delivered by:** `try-it`, `live-site`
+**Delivered by:** `try-it`, `test-version`, `live-site`
 
 **Proved by:** no journey is named.
 
@@ -174,7 +174,7 @@ Text of the earlier vision that fits no outcome, word for word. It still counts.
 
 ### From: Portfolio — vision
 
-> *Approved by the owner on 8 November 2026 (#4); last changed by the owner on 27 November 2026 (#30). This is the contract: agents may not change it, and every issue and PR is judged against it.*
+> *Approved by the owner on 8 November 2026 (#4); changed by the owner on 27 November 2026 (#30); last changed at his word on 26 December 2026 (#80). This is the contract: agents may not change it, and every issue and PR is judged against it.*
 
 ### From: The core journey (what "working" means): the heading and the names of its five steps (each step is an outcome above)
 
@@ -212,4 +212,5 @@ Text of the earlier vision that fits no outcome, word for word. It still counts.
 > 1. **Foundations (weeks 1–2):** scaffold Astro + MDX, `.ops.yml`, CI with the performance budgets, a preview deploy.
 > 2. **Concept (weeks 2–3):** information architecture, visual concept and the design critique.
 > 3. **Content (weeks 4–6):** the six project pages and case studies; a case study only starts once its app is about 70% through its milestone.
-> 4. **Polish (weeks 6–7):** interactivity, the London Living embed, final quality pass, custom domain.
+> 4. **Gallery:** the opening with the owner's voice, the home screen, each app's part and the system's part, with a development version online for feedback as soon as possible.
+> 5. **Polish (weeks 6–7):** the London Living embed, final quality pass, custom domain.
