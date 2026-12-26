@@ -79,7 +79,7 @@
       "title": "Try: open a project and use it straight away",
       "why": "Principle 1: Show, don't claim. Every claim has a working demo, a number or a link behind it. No skill bars, no buzzword clouds.",
       "bar": {
-        "standard": "Open a project and use it straight away: an interactive part of the app, a live embed or a short recording, never a dead link. Each app has a \"What it does\" as part of the scroll, close to the app's own branding. Six project pages, each with a live demo or recording, code links (where the repo is public) and a case study: London Living, The Island, Goals Assistant, Kindle Daily, Clear80, and the development system. London Living embedded live as the centrepiece demo.",
+        "standard": "Open a project and use it straight away: an interactive part of the app, a live embed or a short recording, never a dead link. Each app has a \"What it does\" as part of the scroll. Six project pages, each with a live demo or recording, code links (where the repo is public) and a case study: London Living, The Island, Goals Assistant, Kindle Daily, Clear80, and the development system. London Living embedded live as the centrepiece demo.",
         "reference": null,
         "candidates": [
           {
@@ -261,7 +261,7 @@
       "title": "Live on a custom domain",
       "why": "The site is itself the first piece of evidence.",
       "bar": {
-        "standard": "Live on a custom domain (Astro + MDX on Cloudflare), with the performance and accessibility budgets enforced in CI. Decision 1, domain: one personal domain, with apps on subdomains. The site goes live on Cloudflare's free address first and the domain is attached when the owner has chosen it; \"live\" in the done list still means the owner's own domain. Before that, a development version is online as soon as possible, for the owner to send to others for feedback.",
+        "standard": "Live on a custom domain (Astro + MDX on Cloudflare), with the performance and accessibility budgets enforced in CI. Decision 1, domain: one personal domain, with apps on subdomains. The site goes live on Cloudflare's free address first and the domain is attached when the owner has chosen it; \"live\" in the done list still means the owner's own domain. Before the domain, a development version is online as soon as possible, for the owner to send to others for feedback.",
         "reference": null,
         "candidates": [
           {
@@ -300,7 +300,7 @@
       "text": "1. **Land**\n2. **Scan**\n3. **Try**\n4. **Understand**\n5. **Reach out**"
     },
     {
-      "from": "Principles: 5 (1 is under Try, 2 and 3 are under Fast, accessible and quietly inventive, 4 is under Understand)",
+      "from": "Principles: 5 (1 is under Try, 2 and 3 are under Fast, accessible and inventive, 4 is under Understand)",
       "text": "5. **Public by design.** This repo is public: no private data, no unpublished details of the private apps, no secrets. Anything sensitive is described, not shown."
     },
     {
@@ -317,7 +317,7 @@
     },
     {
       "from": "Order of work",
-      "text": "1. **Foundations (weeks 1–2):** scaffold Astro + MDX, `.ops.yml`, CI with the performance budgets, a preview deploy.\n2. **Concept (weeks 2–3):** information architecture, visual concept and the design critique.\n3. **Content (weeks 4–6):** the six project pages and case studies; a case study only starts once its app is about 70% through its milestone.\n4. **Gallery:** the opening with the owner's voice, the home screen, each app's part and the system's part, with a development version online for feedback as soon as possible.\n5. **Polish (weeks 6–7):** the London Living embed, final quality pass, custom domain."
+      "text": "1. **Foundations (weeks 1–2):** scaffold Astro + MDX, `.ops.yml`, CI with the performance budgets, a preview deploy.\n2. **Concept (weeks 2–3):** information architecture, visual concept and the design critique.\n3. **Gallery:** the opening with the owner's voice, the home screen, each app's part and the system's part, with a development version online for feedback as soon as possible.\n4. **Content (weeks 4–6):** the six project pages and case studies; a case study only starts once its app is about 70% through its milestone.\n5. **Polish (weeks 6–7):** the London Living embed, final quality pass, custom domain."
     }
   ]
 }

@@ -54,7 +54,7 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 
 **Why it matters:** Principle 1: Show, don't claim. Every claim has a working demo, a number or a link behind it. No skill bars, no buzzword clouds.
 
-**The standard:** Open a project and use it straight away: an interactive part of the app, a live embed or a short recording, never a dead link. Each app has a "What it does" as part of the scroll, close to the app's own branding. Six project pages, each with a live demo or recording, code links (where the repo is public) and a case study: London Living, The Island, Goals Assistant, Kindle Daily, Clear80, and the development system. London Living embedded live as the centrepiece demo.
+**The standard:** Open a project and use it straight away: an interactive part of the app, a live embed or a short recording, never a dead link. Each app has a "What it does" as part of the scroll. Six project pages, each with a live demo or recording, code links (where the repo is public) and a case study: London Living, The Island, Goals Assistant, Kindle Daily, Clear80, and the development system. London Living embedded live as the centrepiece demo.
 
 **Reference:** not picked yet.
 
@@ -154,7 +154,7 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 
 **Why it matters:** The site is itself the first piece of evidence.
 
-**The standard:** Live on a custom domain (Astro + MDX on Cloudflare), with the performance and accessibility budgets enforced in CI. Decision 1, domain: one personal domain, with apps on subdomains. The site goes live on Cloudflare's free address first and the domain is attached when the owner has chosen it; "live" in the done list still means the owner's own domain. Before that, a development version is online as soon as possible, for the owner to send to others for feedback.
+**The standard:** Live on a custom domain (Astro + MDX on Cloudflare), with the performance and accessibility budgets enforced in CI. Decision 1, domain: one personal domain, with apps on subdomains. The site goes live on Cloudflare's free address first and the domain is attached when the owner has chosen it; "live" in the done list still means the owner's own domain. Before the domain, a development version is online as soon as possible, for the owner to send to others for feedback.
 
 **Reference:** not picked yet.
 
@@ -184,7 +184,7 @@ Text of the earlier vision that fits no outcome, word for word. It still counts.
 > 4. **Understand**
 > 5. **Reach out**
 
-### From: Principles: 5 (1 is under Try, 2 and 3 are under Fast, accessible and quietly inventive, 4 is under Understand)
+### From: Principles: 5 (1 is under Try, 2 and 3 are under Fast, accessible and inventive, 4 is under Understand)
 
 > 5. **Public by design.** This repo is public: no private data, no unpublished details of the private apps, no secrets. Anything sensitive is described, not shown.
 
@@ -211,6 +211,6 @@ Text of the earlier vision that fits no outcome, word for word. It still counts.
 
 > 1. **Foundations (weeks 1–2):** scaffold Astro + MDX, `.ops.yml`, CI with the performance budgets, a preview deploy.
 > 2. **Concept (weeks 2–3):** information architecture, visual concept and the design critique.
-> 3. **Content (weeks 4–6):** the six project pages and case studies; a case study only starts once its app is about 70% through its milestone.
-> 4. **Gallery:** the opening with the owner's voice, the home screen, each app's part and the system's part, with a development version online for feedback as soon as possible.
+> 3. **Gallery:** the opening with the owner's voice, the home screen, each app's part and the system's part, with a development version online for feedback as soon as possible.
+> 4. **Content (weeks 4–6):** the six project pages and case studies; a case study only starts once its app is about 70% through its milestone.
 > 5. **Polish (weeks 6–7):** the London Living embed, final quality pass, custom domain.
