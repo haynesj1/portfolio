@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "projects": [
     {
       "id": "london-living",
-      "percent": 46,
+      "percent": 42,
       "updated": "2026-12-24"
     },
     {
@@ -14,7 +14,7 @@
     },
     {
       "id": "goals-assistant",
-      "percent": 69,
+      "percent": 62,
       "updated": "2026-12-27"
     },
     {
