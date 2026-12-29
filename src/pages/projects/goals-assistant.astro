@@ -1,4 +1,47 @@
 ---
 import ProjectPage from '../../components/ProjectPage.astro';
 ---
-<ProjectPage slug="goals-assistant" />
+<ProjectPage slug="goals-assistant" promise="A calm planner that turns what matters into specific tasks on your calendar, and makes it cheap to come back after a bad week.">
+  <Fragment slot="what-it-is">
+    <p>Goals Assistant is a planning web app for a busy adult with a few meaningful goals and a history of productivity systems that worked for a fortnight and then became a guilt pile.</p>
+    <p>You set a goal and this quarter's measurable result for it; the app helps break that into concrete tasks, each small enough for one working session, and places them on your calendar.</p>
+    <p>It is private and in build, so this page describes it and quotes numbers but shows no code and no user data. Figures are as of 27 December 2026.</p>
+  </Fragment>
+
+  <Fragment slot="what-was-hard">
+    <p><strong>Keeping an assistant honest.</strong> The idea is that an assistant proposes and you confirm. A model's reply that says "Proposed: …" but creates nothing is a lie the interface tells. On 16 November a weekly evaluation of the assistant failed 3 of its 13 golden cases for exactly that reason.</p>
+    <p><strong>Not shaming absence.</strong> Streaks and overdue piles are the usual way planners fail the people who need them most. The vision rules them out, yet a flame streak had crept into the routines card. Removing something already built, without losing what people rely on, was harder than building it.</p>
+    <p><strong>Too much product.</strong> By mid November the app had grown far more features than its promise needed. Deciding what to cut needed a full inventory first.</p>
+  </Fragment>
+
+  <Fragment slot="decisions">
+    <p><strong>One job for the assistant.</strong> On the Plan screen the assistant breaks a quarterly result into tasks and nothing else. It only proposes, nothing is saved until you confirm, and the same plan can be made by hand when the model is down. Rejected: a general chat coach (a vague promise, and a persona to maintain) and an assistant that saves changes itself (it removes your control).</p>
+    <p><strong>A reset before more building.</strong> I wrote a ledger of every feature, each with what it does, what tests cover it and an honest state (works, partly, broken, unknown), and marked each one keep, rework, cut or later. Archive tags were taken on 15 November before anything was removed, so any branch can be restored. Rejected: deleting quietly, and rewriting from scratch.</p>
+    <p><strong>No streaks.</strong> Today shows a short list of tasks still worth doing and a welcome-back screen after three or more days away, instead of an overdue count. Rejected: a softer streak.</p>
+    <p><strong>Pausing the database backup.</strong> The daily backup had failed since 3 July with a rejected token. With no customers, I paused it on 9 November rather than spend time and Actions minutes, and recorded that it must be restored before public sign-up. It has since been switched back on.</p>
+  </Fragment>
+
+  <Fragment slot="how-i-know">
+    <ul>
+      <li><strong>Tests exist, in two layers.</strong> On 17 November the feature ledger counted 103 unit-test files and 104 browser scripts; on 27 December the repository holds 118 unit-test files and 111 browser scripts. These are counts of files, not a pass rate.</li>
+      <li><strong>No streaks, by a test.</strong> A dedicated unit test (<code>web-no-streaks</code>) fails if a streak appears, so the rule does not rest on memory.</li>
+      <li><strong>Layout is measured, not eyeballed.</strong> A deterministic check measures overflow, elements wider than the phone screen and calendar collisions. A self-test feeds it known-good and known-bad pages to prove it catches the class of bug that once shipped a desktop rail into a phone layout.</li>
+      <li><strong>Risk is decided by the files changed.</strong> Every pull request gets tier A, B or C from its paths (migrations and deploy code are the highest), not from anyone's judgement of their own work.</li>
+      <li><strong>Five written journeys</strong> (first week, today, overrun, coming back, weekly review) describe what a tester must see, in plain steps.</li>
+    </ul>
+  </Fragment>
+
+  <Fragment slot="what-went-wrong">
+    <ul>
+      <li><strong>The assistant failed its own evaluation.</strong> 3 of 13 golden cases failed on 16 November, as above. The nightly full verification also failed on main that day.</li>
+      <li><strong>The backup was broken for four months</strong> before anyone looked: it failed on every run from 3 July to 9 November.</li>
+      <li><strong>The ledger had no live evidence.</strong> It was built from code and test scripts, never from a person using the app, so many rows were honestly marked "unknown".</li>
+      <li><strong>The headline promise is not yet proven.</strong> "First goal to a scheduled week in under five minutes" is written down as a journey, but there is no timed run to quote, so I make no claim.</li>
+      <li><strong>Still missing:</strong> declared availability (tasks placed only around hours you set) and a stated limit on tracking are not yet on the checklist as finished items.</li>
+    </ul>
+  </Fragment>
+
+  <Fragment slot="code-and-links">
+    <p>There is no public code: the app is private, and a case study here shows no code by design. Recordings use synthetic data only and are published after the owner approves them. The demo above will appear once one is approved.</p>
+  </Fragment>
+</ProjectPage>
