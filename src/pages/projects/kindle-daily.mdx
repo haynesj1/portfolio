@@ -1,0 +1,69 @@
+---
+title: Kindle Daily
+---
+import ProjectPage from '../../components/ProjectPage.astro';
+
+<ProjectPage
+  slug="kindle-daily"
+  promise="A daily news issue built for one reader's Kindle: free feeds supply the articles, Claude helps choose them, and the reader's one-tap ratings steer what comes next."
+>
+<div slot="what-it-is">
+
+Every morning Kindle Daily gathers about 200 articles from free RSS feeds, picks about ten against a plain-English preferences file, builds an EPUB and emails it to a Kindle. It is for people who want a short, varied morning read instead of a feed, and it began as my own. Rating an article takes one tap, and nothing about my preferences changes until I approve it.
+
+</div>
+
+<div slot="what-was-hard">
+
+**Quality without a feed.** Early picks leaned on one source: the first issue took 4 of 5 articles from a single publisher. Later the BBC appeared in 7 of 8 issues. Variety had to be enforced in code, not just asked for in a prompt.
+
+**Unreliable pieces.** Scheduled runs on GitHub's free runner were silently skipped on the first morning. Many pages hide their text behind paywalls or scripts, so a pick could turn out to be a two-minute stub. Claude can also fail quietly: when its credit ran out, the app kept sending issues and I did not notice.
+
+**Learning from little feedback.** One reader gives a handful of ratings a day, and an unread article says nothing about taste. Any ranking model had to work with very few labels without narrowing into a bubble.
+
+</div>
+
+<div slot="decisions">
+
+- **Feeds supply, Claude judges.** The first design let Claude search the web, estimated at $10 to $30 a month. Now about 200 feed candidates go to one call that picks by id, so it cannot invent a link. *Rejected:* open web search.
+- **Fetch before choosing.** Every candidate is downloaded first, and only articles of 750 words or more go forward. *Rejected:* choosing from headlines and fixing problems afterwards.
+- **Variety in code.** One pick per publisher and per writer, and a publisher may appear on at most 5 of the last 7 days. *Rejected:* prompt wording alone.
+- **Only explicit ratings count.** Unread is not disliked, so skipped and unrated articles carry little or no weight. *Rejected:* treating unread as a negative, which would starve long reads.
+- **One-tap ratings through a small signed Worker.** Email replies were answered on 1 of 12 mornings. *Rejected:* a form with a public response sheet.
+- **Interleave before trusting a model.** A learned taste model must first beat the baseline in a blind mix with Claude's picks (decision of 20 December). *Rejected:* a language model as the permanent picker.
+
+</div>
+
+<div slot="how-i-know">
+
+Counted from the app's own records. Every row has a date.
+
+| Claim | Figure | True on |
+| --- | --- | --- |
+| Issues built and delivered | 92 of 92 run records | 27 Dec 2026 |
+| Longest run with no missed morning | 34 in a row | 24 Oct to 26 Nov 2026 |
+| Missed mornings in the last 30 days | none; 30 issues delivered | 27 Dec 2026 |
+| Estimated cost of all 92 issues | $11.29 (about $0.12 each, highest $0.51) | 27 Dec 2026 |
+| Spend so far this month | $5.14 | 27 Dec 2026 |
+| Feeds in use | 114, of which 79 healthy | 27 Dec 2026 |
+| Automated tests | 487 test functions in the Python suite, counted not run for this page | 27 Dec 2026 |
+| Ratings collected | 109 | 27 Dec 2026 |
+
+Costs are the app's own estimates. Failures are caught by named mechanisms: a failure email to me, at most once every three days; a weekly health report that pauses feeds broken two checks running; and signed rating links checked against the same test vector on both sides.
+
+</div>
+
+<div slot="what-went-wrong">
+
+- **Ten days on the fallback.** The Anthropic credit ran out on 14 October, and ten issues (14 to 23 October) were picked by the simple rule-based fallback. It kept the issues coming, but nobody was told. *What changed:* a failure email.
+- **The ML did not beat the baseline.** On 29 November, over 29 matched ratings (27 liked, 2 disliked), the interest score reached an AUC of 0.31 against 0.72 for the simple section average, and neither result is settled by so few dislikes. It stayed in shadow mode, logged but never used. Since 22 December the new taste model is only being compared blind with Claude's picks, in 6 issues so far.
+- **Still missing.** Supply is thin for one under-supplied topic: 0.67 usable articles a day against a target of 1.0. 35 of 114 feeds are not healthy. Everything is rated by one person, and no stranger has yet set it up from the guide to a first issue.
+
+</div>
+
+<div slot="code-and-links">
+
+The code is in a private repository, so there is no code link. Setup and the full write-up of the ranking test live in the app's own documents, which I can show on request through the contact page.
+
+</div>
+</ProjectPage>
