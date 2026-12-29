@@ -28,7 +28,7 @@ for (const [file, text] of checks) {
   if (file.includes('/projects/') || file.includes('example-project')) {
     // Section-slot rendering: supplied MDX sections replace the placeholder; sections without content keep it.
     const ids = ['what-it-is', 'what-was-hard', 'decisions', 'how-i-know', 'what-went-wrong', 'code-and-links'];
-    const supplied = file.includes('development-system') ? ids : [];
+    const supplied = file.includes('development-system') || file.includes('kindle-daily') ? ids : [];
     const bad = ids.filter((id, k) => {
       const start = html.indexOf(`id="${id}"`);
       const end = k + 1 < ids.length ? html.indexOf(`id="${ids[k + 1]}"`) : html.indexOf('class="facts"');
