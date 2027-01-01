@@ -14,7 +14,7 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 
 **Why it matters:** Who it's for, first: a hiring manager, recruiter or senior engineer deciding whether to talk to the owner. They have two minutes, often on a phone, and want proof, not adjectives. The site is also for end users who are interested in using any of the apps, so it has non-technical elements.
 
-**The standard:** In five seconds, who the owner is and what kind of work this is (data, product and AI-assisted engineering). The opening shows the system building the apps: a dot for each pull request, the features each app builds into, and what a pull request was for when the visitor points at it. The owner's own voice goes with it. The visitor can slow it down and explore it, and is never trapped in it.
+**The standard:** In five seconds, who the owner is and what kind of work this is (data, product and AI-assisted engineering). The opening shows the system building the apps: a dot for each pull request, the features each app builds into, and what a pull request was for when the visitor points at it. The owner's own voice goes with it. The visitor can slow it down and explore it, and is never trapped in it. In two minutes on a phone the visitor has met the owner, tried something and seen the strongest proof. Staying longer is a reward.
 
 **Reference:** not picked yet.
 
@@ -24,7 +24,7 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 2. [Maggie Appleton](https://maggieappleton.com/): The heading is not a job title but one sentence that says what Maggie makes and what about: visual essays on programming, design and anthropology.
 3. [Brian Lovin](https://brianlovin.com/): One plain sentence says the job, the city and the present work. No slogan and no list of skills.
 
-**Delivered by:** `landing`, `own-words`, `opening`
+**Delivered by:** `landing`, `own-words`, `opening`, `two-minute-visit`
 
 **Proved by:** `docs/journeys/1-land.md`
 
@@ -74,7 +74,7 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 
 **Why it matters:** Who it's for, second: a peer or collaborator who wants to go deeper: how the data work was done, how the agents are kept safe, what went wrong and what was learned. Principle 4: Honest case studies. Each one names the trade-offs, the dead ends and what's still missing, as well as the wins. Potential employers see that these are data-driven applications that are considered and thought out.
 
-**The standard:** A case study that answers "what was hard, what did you decide, and how do you know it works?" in under five minutes, with links to code. Six project pages, each with a live demo or recording, code links (where the repo is public) and a case study: London Living, The Island, Goals Assistant, Kindle Daily, Clear80, and the development system. Each app also has a "How it works" as part of the scroll, where anything technical is shown rather than explained in text.
+**The standard:** A case study that answers "what was hard, what did you decide, and how do you know it works?" in under five minutes, with links to code. Six project pages, each with a live demo or recording, code links (where the repo is public) and a case study: London Living, The Island, Goals Assistant, Kindle Daily, Clear80, and the development system. Each app also has a "How it works" as part of the scroll, where anything technical is shown rather than explained in text. A case study looks and feels like part of the gallery, with the way back in sight.
 
 **Reference:** not picked yet.
 
@@ -84,7 +84,7 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 2. [GitLab, database outage of 31 January](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/): What went wrong, said plainly: how long the site was down, how much was lost, which backups had not worked, and a list of the fixes still to come.
 3. [web.dev, Rakuten 24](https://web.dev/case-studies/rakuten): How do you know it works: the result is a number in the title, and a section on the test says how the old and new pages were compared for a month.
 
-**Delivered by:** `case-studies`
+**Delivered by:** `case-studies`, `case-study-look`
 
 **Proved by:** `docs/journeys/4-understand.md`
 
@@ -94,7 +94,7 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 
 **Why it matters:** One of the six is the AI development system that built the others. People who only want to look at the system itself can.
 
-**The standard:** A more comprehensive version of an app's part of the site, opened from the system's own picture on the home screen. "How this was built": a case study of the agent development system, drawn from its system reviews and metrics: what it automated, where people stayed in the loop, what broke.
+**The standard:** A more comprehensive version of an app's part of the site, opened from the system's own picture on the home screen, and at least as good to explore as the best app's part. "How this was built": a case study of the agent development system, drawn from its system reviews and metrics: what it automated, where people stayed in the loop, what broke.
 
 **Reference:** not picked yet.
 
@@ -114,7 +114,7 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 
 **Why it matters:** Who it's for, first: a hiring manager, recruiter or senior engineer deciding whether to talk to the owner.
 
-**The standard:** A clear, low-friction way to get in touch. Decision 3, contact: an email link with a LinkedIn link beside it. The email address is one on the portfolio's own domain, so until the domain exists the page carries the LinkedIn link only.
+**The standard:** A clear, low-friction way to get in touch. The walk ends on a high point that leads there. Decision 3, contact: an email link with a LinkedIn link beside it. The email address is one on the portfolio's own domain, so until the domain exists the page carries the LinkedIn link only.
 
 **Reference:** not picked yet.
 
@@ -124,17 +124,17 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 2. [Derek Sivers, contact](https://sive.rs/contact): The first line promises that Derek reads and answers every email in person, which makes writing feel worth it. (The page is a form; take the promise, not the form.)
 3. [Patrick McKenzie, standing invitation](https://www.kalzumeus.com/standing-invitation/): One sentence says who should write and about what ("if you want to talk software, I want to talk to you"), that email is best, and how often to expect an answer.
 
-**Delivered by:** `contact`
+**Delivered by:** `contact`, `gallery-ending`
 
 **Proved by:** `docs/journeys/5-reach-out.md`
 
-### 7. Fast, accessible and inventive: an experience, like a digital gallery the visitor walks through
+### 7. It feels finished: an experience, like a digital gallery the visitor walks through, that is fast, accessible and inventive
 
 `craft` · a user sees this
 
 **Why it matters:** The site is itself the first piece of evidence. It should be fast, accessible and inventive, so a visitor has already formed a view of the owner's craft before reading a word. Principle 3: Motion with purpose. Interaction and animation explain something (how data flows, how an app reveals results); they never block reading. Everything respects `prefers-reduced-motion`, with a visible motion toggle.
 
-**The standard:** Principle 2: Performance is a feature. Budgets are requirements and checked in CI: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, on a mid-range phone. Quality bar: Lighthouse ≥ 90 on mobile for performance, accessibility and best practice; zero axe violations; no layout overflow at 375 px. Information architecture and visual concept agreed (spec plus a design-critique pass) before the case studies are written. The look is "Painted rooms": the wall takes a colour for each app.
+**The standard:** Polish: it always opens, never loses you, and shows nothing unfinished. Design: "Painted rooms", where the wall takes a colour for each app, each room belongs to its exhibit, and the work is the biggest thing there. Animation: it carries you from room to room, and explains. Principle 2: Performance is a feature, with budgets that are requirements and checked in CI: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 on a mid-range phone; Lighthouse ≥ 90 on mobile for performance, accessibility and best practice; zero axe violations; no layout overflow at 375 px.
 
 **Reference:** not picked yet.
 
@@ -144,7 +144,7 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 2. [Animal Crossing: New Horizons](https://animalcrossing.nintendo.com/new-horizons/): A playful site with a switch in its header, in plain words: "Reduce motion".
 3. [Lynn Fisher](https://lynnandtonic.com/): One name, one line and six links, redrawn with a new idea each year. The page itself is under 4 KB of HTML; fonts and a background picture come on top.
 
-**Delivered by:** `design-concept`, `visual-style`, `budget-checks`, `quality-bar`, `motion-toggle`, `polish`, `first-look`, `first-look-fixes`, `walk-through`
+**Delivered by:** `rooms-of-their-own`, `design-concept`, `visual-style`, `budget-checks`, `quality-bar`, `motion-toggle`, `polish`, `first-look`, `first-look-fixes`, `walk-through`
 
 **Proved by:** `docs/journeys/1-land.md`, `docs/journeys/2-scan.md`, `docs/journeys/3-try.md`, `docs/journeys/4-understand.md`, `docs/journeys/5-reach-out.md`
 
@@ -172,9 +172,35 @@ In Jordan's order. An outcome's state is not written here: it is worked out from
 
 Text of the earlier vision that fits no outcome, word for word. It still counts.
 
-### From: Portfolio — vision
+### From: Written 1 January 2027 at his request. Polish, design and animation: the level on every screen
 
-> *Approved by the owner on 8 November 2026 (#4); changed by the owner on 27 November 2026 (#30); last changed at his word on 26 December 2026 (#80). This is the contract: agents may not change it, and every issue and PR is judged against it.*
+> These say how good the site should feel, not what to build. Hold every new or changed screen against them.
+>
+> **Polish: it holds up in a stranger's hands.**
+>
+> - **It always opens.** On a weak signal, an old phone or an odd window size, the visitor gets something finished to look at, never a half-built page.
+> - **It never loses you.** You always know which room you are in, how far you have come and how to leave. Once you are walking, nothing moves you except your own hand.
+> - **It respects two minutes.** Someone who leaves early has still met the owner, tried something and seen the strongest proof. Staying longer is a reward.
+> - **Everything shown is true and finished.** No filler, no note to the builder, and no promise without something behind it. A placeholder for the owner's own words (decision 2) is for the time before the site is finished.
+> - **The quiet version is a version, not a leftover.** With motion off, on a small phone or by keyboard, it is the same gallery.
+>
+> **Design: a gallery by one person, not a template.**
+>
+> - **Each room belongs to its exhibit.** The app's own look decides the room. Cover the name and you could still tell whose room it is.
+> - **The work is the biggest thing there.** Menus and labels step back once you are in.
+> - **One hand throughout.** The opening, the rooms, the system, the ending and the case studies are clearly by the same person.
+> - **Shown before told.** If a sentence explains something the visitor could do or watch, it is not finished.
+> - **Loud and quiet.** Some rooms are full and some are nearly empty, so the walk has a rhythm.
+>
+> **Animation: it carries you from one thing to the next.**
+>
+> - **It moves you through a place.** Things come from somewhere and go somewhere. They do not only fade over each other.
+> - **It explains.** When something moves, you understand the app or the system better than before.
+> - **Your hand leads.** You can stop, go back or skip at any time, and wherever you stop looks composed.
+> - **Each room moves in its own way, by the same rules.** One can be slow and another crisp, and both settle alike.
+> - **The big moments are few.** The opening is one and the ending is another. What lies between is calmer.
+>
+> **How to tell:** hand a phone to someone who knows nothing about it. After two minutes, can they say who the owner is, describe one thing they did there and point to the part they would show a friend? Then stop anywhere: a screen that could come from somebody else's portfolio, or that looks caught halfway, is not done.
 
 ### From: The core journey (what "working" means): the heading and the names of its five steps (each step is an outcome above)
 
@@ -184,13 +210,9 @@ Text of the earlier vision that fits no outcome, word for word. It still counts.
 > 4. **Understand**
 > 5. **Reach out**
 
-### From: Principles: 5 (1 is under Try, 2 and 3 are under Fast, accessible and inventive, 4 is under Understand)
+### From: Principles: 5 (1 is under Try, 2 and 3 are under It feels finished, 4 is under Understand)
 
 > 5. **Public by design.** This repo is public: no private data, no unpublished details of the private apps, no secrets. Anything sensitive is described, not shown.
-
-### From: Done for 2026 (the done-2026 milestone): the opening line (its eight lines are all in the outcomes above)
-
-> The site is **done** when all of these are true:
 
 ### From: Not in 2026
 
@@ -207,10 +229,7 @@ Text of the earlier vision that fits no outcome, word for word. It still counts.
 > 5. **Case studies:** an agent drafts each one from that project's decisions, reviews and numbers, and the owner edits and approves it. "How this was built" can start now; each app's study starts once the app is about 70% through its milestone.
 > 6. **Project status:** read when the site builds from a small public file that holds each project's percentage and last update and nothing else (`specs/build-time-status.md`).
 
-### From: Order of work
+### From: Words that made room in the outcomes above, kept word for word
 
-> 1. **Foundations (weeks 1–2):** scaffold Astro + MDX, `.ops.yml`, CI with the performance budgets, a preview deploy.
-> 2. **Concept (weeks 2–3):** information architecture, visual concept and the design critique.
-> 3. **Gallery:** the opening with the owner's voice, the home screen, each app's part and the system's part, with a development version online for feedback as soon as possible.
-> 4. **Content (weeks 4–6):** the six project pages and case studies; a case study only starts once its app is about 70% through its milestone.
-> 5. **Polish (weeks 6–7):** the London Living embed, final quality pass, custom domain.
+> - The title of the outcome about how the site feels: "Fast, accessible and inventive: an experience, like a digital gallery the visitor walks through"
+> - Its standard: "Principle 2: Performance is a feature. Budgets are requirements and checked in CI: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, on a mid-range phone. Quality bar: Lighthouse ≥ 90 on mobile for performance, accessibility and best practice; zero axe violations; no layout overflow at 375 px. Information architecture and visual concept agreed (spec plus a design-critique pass) before the case studies are written. The look is "Painted rooms": the wall takes a colour for each app."
