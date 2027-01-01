@@ -9,15 +9,15 @@ import ProjectPage from '../../components/ProjectPage.astro';
   </Fragment>
 
   <Fragment slot="what-was-hard">
-    <p><strong>Changing the rules without rewriting the past.</strong> The scoring rules changed several times in November. An early version re-scored the last 31 days with whatever rules were current, so any rule change would have quietly altered history.</p>
+    <p><strong>Changing the rules without rewriting the past.</strong> The scoring rules changed twice in November and again in December. An early version re-scored the last 31 days with whatever rules were current, so any rule change would have quietly altered history.</p>
     <p><strong>An app built around one person.</strong> The first version assumed one routine, one set of workouts and one watch. Making habits configurable, and starting a new user from neutral defaults with no trace of that routine, meant undoing assumptions that were everywhere. It is not finished: the workout buttons a new user gets with the Exercise habit still come from that first routine.</p>
-    <p><strong>A block that cannot trap you.</strong> Deep Work mode stops distracting apps opening during a timed session. The hard part was making sure that could never lock someone out of their own phone.</p>
+    <p><strong>A block that cannot trap you.</strong> Deep Work mode is meant to stop chosen apps opening during a timed session. The hard part was making sure that could never lock someone out of their own phone.</p>
   </Fragment>
 
   <Fragment slot="decisions">
     <p><strong>Rules belong to a date.</strong> On 3 November I made the rule version a pure function of the calendar day, so each day keeps the score it earned under the rules in force then. Rejected: re-scoring history on every change.</p>
-    <p><strong>Drop the long routine from the score.</strong> The first version scored a long bedtime routine as one habit, so one missed step failed all of it. Rules v2 removed it from scoring, cut the targets to four at 25 points each, and added habits in stages. Rejected: adding every habit at once, which would have made logging the whole experience.</p>
-    <p><strong>Deep Work has an exit.</strong> While a session runs, gated apps show the time left with no Continue button. Holding End session for 30 seconds ends it and keeps the minutes done; there is a matching route for TalkBack and Switch Access users. Rejected: a short delay like the everyday pause (it does not protect the session) and no exit at all (it removes choice).</p>
+    <p><strong>Drop the long routine from the score.</strong> The first version scored an 11-step bedtime routine as one habit, and it was too long to keep up. Rules v2 removed it from scoring, cut the targets to four at 25 points each, and added habits in stages. Rejected: adding every habit at once, which would have made logging the whole experience.</p>
+    <p><strong>Deep Work has an exit.</strong> While a session runs, the apps it blocks show the time left with no Continue button. Holding End session for 30 seconds ends it and keeps the minutes done; there is a matching route for TalkBack and Switch Access users. Rejected: a short delay like the everyday pause (it does not protect the session) and no exit at all (it removes choice).</p>
     <p><strong>Deep Work leaves the score.</strong> It began as a weekday habit worth points. On 1 January 2027 I decided to give it a tab of its own, outside the score, where its job is to block the apps I choose. That change is decided but not built yet. Rejected: keeping it as a scored habit.</p>
     <p><strong>One release a day.</strong> Every merge used to publish a release. From 29 November a release goes out once a day, if the app changed, or by hand.</p>
   </Fragment>
@@ -25,7 +25,7 @@ import ProjectPage from '../../components/ProjectPage.astro';
   <Fragment slot="how-i-know">
     <ul>
       <li><strong>Unit tests.</strong> On 29 December the repository held 714 unit tests across 68 files, covering the scoring rules and database upgrades. These are counts of tests, not a pass rate.</li>
-      <li><strong>Device tests.</strong> 24 tests across 7 files run the app on Android 14 and Android 16 emulators, mostly through its visible controls. They include logging a full day with the network off, and a simulated restart after which reminders are set again and a running timer comes back paused. A real restart is still a manual check.</li>
+      <li><strong>Device tests.</strong> 24 tests across 7 files run the app on Android 14 and Android 16 emulators, mostly through its visible controls. They include logging sleep, steps and meditation with the network off, and a simulated restart after which reminders are set again and a running timer comes back paused. A real restart is still a manual check.</li>
       <li><strong>Old data survives updates.</strong> Migration tests upgrade databases built from earlier versions. A separate test checks that an existing install keeps its setup when it updates.</li>
       <li><strong>Accessibility is an error, not a warning.</strong> The lint check fails the build on missing labels and similar problems, with no baseline of ignored ones.</li>
       <li><strong>The daily release.</strong> A release is published only after the unit tests pass; the latest I checked was published on 30 December 2026.</li>
@@ -37,7 +37,8 @@ import ProjectPage from '../../components/ProjectPage.astro';
       <li><strong>Releases were too frequent.</strong> Release builds ran 20 times in the 8 days to 28 November, 18 of them published, at about five billed minutes each. One a day would have made that 8, so that is the rule now. The cost is that a merge can reach the phone up to a day later, and a broken main can go unseen for as long.</li>
       <li><strong>Device tests no longer run on every change.</strong> To save minutes they run on main up to three days a week, so a screen can break between runs.</li>
       <li><strong>The real-phone pass is not done.</strong> The checklist for a named phone and watch is written, but its results are not yet recorded as passed, and I have not yet signed off the finished app myself.</li>
-      <li><strong>My checklist has gaps.</strong> Its weekly check found 7 things missing beside 31 items for 2026-W53. Some were already built and never listed, such as the everyday app pause.</li>
+      <li><strong>Deep Work can run without blocking anything.</strong> It blocks only apps I have already marked, a change to that list starts the next day, and it needs an Android permission. The app does not warn when any of that is missing. The fix is planned, not built.</li>
+      <li><strong>My checklist had gaps.</strong> In the last week of 2026 its weekly check found 7 things missing beside 31 items. Some were already built and never listed, such as the everyday app pause, which was added on 1 January 2027.</li>
       <li><strong>Still missing:</strong> support for more phones and watches rests on emulator profiles and a checklist, not on real devices I own.</li>
     </ul>
   </Fragment>
