@@ -14,6 +14,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } f
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { CASE_STUDY_SECTIONS, PROJECTS } from '../src/data/projects.mjs';
+import { demoState } from '../src/demo.mjs';
 
 export const HOST = '127.0.0.1';
 export const WIDTHS = [375, 1280];
@@ -400,8 +401,11 @@ async function journeys({ browser, base, width, plan, steps, pictures, pageError
         const cs = document.querySelector('section.case-study');
         return { demo: !!demo, cs: !!cs, before: !!(demo && cs && demo.compareDocumentPosition(cs) & Node.DOCUMENT_POSITION_FOLLOWING) };
       });
-      check(at.demo && at.cs && at.before, 'the demo does not come before the case study');
-      check(await page.locator('.demo-block').isVisible(), 'no visible demo block');
+      if (demoState(project.demoSpec) === 'placeholder') check(!at.demo && at.cs, 'a project with no demo shows a demo section, or lacks its case study');
+      else {
+        check(at.demo && at.cs && at.before, 'the demo does not come before the case study');
+        check(await page.locator('.demo-block').isVisible(), 'no visible demo block');
+      }
       const start = page.locator('.demo-block [data-start]');
       if (await start.count()) check(await start.first().isEnabled(), 'the demo button is disabled');
       const playing = await page.locator('iframe[src], video[src], video[autoplay], audio[autoplay]').count();
@@ -411,6 +415,11 @@ async function journeys({ browser, base, width, plan, steps, pictures, pageError
     await step('4-understand', `${slug}: six case-study sections in order, and the contents list reaches "Code and links"`, async () => {
       if (here() !== path) await open(path);
       const ids = await page.locator('section.case-study > section[id]').evaluateAll((els) => els.map((e) => e.id));
+      if (['london-living', 'the-island'].includes(slug)) {
+        check(ids.length === 0, 'an unwritten case study shows section headings');
+        check(await page.locator('section.case-study .not-written').count() === 1, 'the "not written yet" line is not shown once');
+        return;
+      }
       const want = CASE_STUDY_SECTIONS.map((s) => s.id);
       check(JSON.stringify(ids) === JSON.stringify(want), `sections are ${ids.join(', ')}`);
       const toc = page.locator('details.toc');

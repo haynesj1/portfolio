@@ -5,7 +5,7 @@
     { "id": "budget-checks", "title": "Every change is checked for speed and accessibility before it goes live", "issues": [8] },
     { "id": "quality-bar", "title": "Pages score 90 or more on mobile, have no accessibility errors and do not overflow at 375 px", "issues": [25, 89] },
     { "id": "design-concept", "title": "Site layout and visual style agreed before the case studies are written", "issues": [9, 21, 22] },
-    { "id": "project-pages", "title": "A page for each of the six projects, with code links where the code is public", "issues": [23] },
+    { "id": "project-pages", "title": "A page for each of the six projects, with code links where the code is public", "issues": [23, 114] },
     { "id": "landing", "title": "The landing page frame: an intro, six project cards, a line on how I work and a way to get in touch, in that order", "issues": [24] },
     { "id": "project-cards", "title": "Six project cards in the agreed order, each one link with a status and a place for its promise and picture", "issues": [24] },
     { "id": "try-project", "title": "Each project page opens with a demo frame: a poster first, then a recording or live embed only on request", "issues": [27] },
