@@ -10,7 +10,7 @@ import ProjectPage from '../../components/ProjectPage.astro';
 
   <Fragment slot="what-was-hard">
     <p><strong>Changing the rules without rewriting the past.</strong> The scoring rules changed several times in November. An early version re-scored the last 31 days with whatever rules were current, so any rule change would have quietly altered history.</p>
-    <p><strong>An app built around one person.</strong> The first version assumed one routine, one set of workouts and one watch. Making habits configurable, and starting a new user from neutral defaults with no trace of that routine, meant undoing assumptions that were everywhere.</p>
+    <p><strong>An app built around one person.</strong> The first version assumed one routine, one set of workouts and one watch. Making habits configurable, and starting a new user from neutral defaults with no trace of that routine, meant undoing assumptions that were everywhere. It is not finished: the workout buttons a new user sees still come from that first routine.</p>
     <p><strong>A block that cannot trap you.</strong> Deep Work mode stops distracting apps opening during a timed session. The hard part was making sure that could never lock someone out of their own phone.</p>
   </Fragment>
 
@@ -34,7 +34,7 @@ import ProjectPage from '../../components/ProjectPage.astro';
 
   <Fragment slot="what-went-wrong">
     <ul>
-      <li><strong>Releases were too frequent.</strong> There were 20 releases in the 8 days to 28 November, about five billed minutes each. Moving to one a day cut that to 8, but a merge now reaches the phone up to a day later and a broken main can go unseen for as long.</li>
+      <li><strong>Releases were too frequent.</strong> There were 20 releases in the 8 days to 28 November, about five billed minutes each. One a day would have made that 8, so that is the rule now. The cost is that a merge can reach the phone up to a day later, and a broken main can go unseen for as long.</li>
       <li><strong>Device tests no longer run on every change.</strong> To save minutes they run on main three days a week, so a screen can break between runs.</li>
       <li><strong>The real-phone pass is not done.</strong> The checklist for a named phone and watch is written, but its results are not yet recorded as passed, and I have not yet signed off the finished app myself.</li>
       <li><strong>Some features are built but untracked.</strong> The weekly check of my own checklist found 7 gaps among 31 items for 2026-W53, including the everyday app pause and encrypted backup.</li>
