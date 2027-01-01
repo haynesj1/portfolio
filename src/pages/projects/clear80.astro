@@ -18,7 +18,6 @@ import ProjectPage from '../../components/ProjectPage.astro';
     <p><strong>Rules belong to a date.</strong> On 3 November I made the rule version a pure function of the calendar day, so each day keeps the score it earned under the rules in force then. Rejected: re-scoring history on every change.</p>
     <p><strong>Drop the long routine from the score.</strong> The first version scored an 11-step bedtime routine as one habit, and it was too long to keep up. Rules v2 removed it from scoring, cut the targets to four at 25 points each, and added habits in stages. Rejected: adding every habit at once, which would have made logging the whole experience.</p>
     <p><strong>Deep Work has an exit.</strong> While a session runs, the apps it blocks show the time left with no Continue button. Holding End session for 30 seconds ends it and keeps the minutes done; there is a matching route for TalkBack and Switch Access users. Rejected: a short delay like the everyday pause (it does not protect the session) and no exit at all (it removes choice).</p>
-    <p><strong>Deep Work leaves the score.</strong> It began as a weekday habit worth points. On 1 January 2027 I decided to give it a tab of its own, outside the score, where its job is to block the apps I choose. That change is decided but not built yet. Rejected: keeping it as a scored habit.</p>
     <p><strong>One release a day.</strong> Every merge used to publish a release. From 29 November a release goes out once a day, if the app changed, or by hand.</p>
   </Fragment>
 
@@ -37,7 +36,7 @@ import ProjectPage from '../../components/ProjectPage.astro';
       <li><strong>Releases were too frequent.</strong> Release builds ran 20 times in the 8 days to 28 November, 18 of them published, at about five billed minutes each. One a day would have made that 8, so that is the rule now. The cost is that a merge can reach the phone up to a day later, and a broken main can go unseen for as long.</li>
       <li><strong>Device tests no longer run on every change.</strong> To save minutes they run on main up to three days a week, so a screen can break between runs.</li>
       <li><strong>The real-phone pass is not done.</strong> The checklist for a named phone and watch is written, but its results are not yet recorded as passed, and I have not yet signed off the finished app myself.</li>
-      <li><strong>Deep Work can run without blocking anything.</strong> It blocks only apps I have already marked, a change to that list starts the next day, and it needs an Android permission. Starting a session does not warn when any of that is missing. The fix is planned, not built.</li>
+      <li><strong>Deep Work can run without blocking anything.</strong> It blocks only apps I have already marked, a change to that list starts the next day, and it needs an Android permission. Starting a session does not warn when any of that is missing. That is not fixed yet.</li>
       <li><strong>My checklist had gaps.</strong> In the last week of 2026 its weekly check found 7 things missing beside 31 items. Some were already built and never listed, such as the everyday app pause. It went on the list on 1 January 2027.</li>
       <li><strong>Still missing:</strong> support for more phones and watches rests on emulator profiles and a checklist, not on real devices I own.</li>
     </ul>
