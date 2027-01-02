@@ -8,7 +8,7 @@
       "title": "Land: in five seconds, who the owner is and what kind of work this is",
       "why": "Who it's for, first: a hiring manager, recruiter or senior engineer deciding whether to talk to the owner. They have two minutes, often on a phone, and want proof, not adjectives. The site is also for end users who are interested in using any of the apps, so it has non-technical elements.",
       "bar": {
-        "standard": "In five seconds, who the owner is and what kind of work this is (data, product and AI-assisted engineering). The opening shows the system building the apps: a dot for each pull request, the features each app builds into, and what a pull request was for when the visitor points at it. The owner's own voice goes with it. The visitor can slow it down and explore it, and is never trapped in it.",
+        "standard": "In five seconds, who the owner is and what kind of work this is (data, product and AI-assisted engineering). The opening shows the system building the apps: a dot for each pull request, the features each app builds into, and what a pull request was for when the visitor points at it. The owner's own voice goes with it. The visitor can slow it down and explore it, and is never trapped in it. In two minutes on a phone the visitor has met the owner, tried something and seen the strongest proof. Staying longer is a reward.",
         "reference": null,
         "candidates": [
           {
@@ -32,7 +32,8 @@
       "features": [
         "landing",
         "own-words",
-        "opening"
+        "opening",
+        "two-minute-visit"
       ],
       "journeys": [
         "docs/journeys/1-land.md"
@@ -116,7 +117,7 @@
       "title": "Understand: a case study that answers \"what was hard, what did you decide, and how do you know it works?\"",
       "why": "Who it's for, second: a peer or collaborator who wants to go deeper: how the data work was done, how the agents are kept safe, what went wrong and what was learned. Principle 4: Honest case studies. Each one names the trade-offs, the dead ends and what's still missing, as well as the wins. Potential employers see that these are data-driven applications that are considered and thought out.",
       "bar": {
-        "standard": "A case study that answers \"what was hard, what did you decide, and how do you know it works?\" in under five minutes, with links to code. Six project pages, each with a live demo or recording, code links (where the repo is public) and a case study: London Living, The Island, Goals Assistant, Kindle Daily, Clear80, and the development system. Each app also has a \"How it works\" as part of the scroll, where anything technical is shown rather than explained in text.",
+        "standard": "A case study that answers \"what was hard, what did you decide, and how do you know it works?\" in under five minutes, with links to code. Six project pages, each with a live demo or recording, code links (where the repo is public) and a case study: London Living, The Island, Goals Assistant, Kindle Daily, Clear80, and the development system. Each app also has a \"How it works\" as part of the scroll, where anything technical is shown rather than explained in text. A case study looks and feels like part of the gallery, with the way back in sight.",
         "reference": null,
         "candidates": [
           {
@@ -138,7 +139,8 @@
       },
       "user_sees": true,
       "features": [
-        "case-studies"
+        "case-studies",
+        "case-study-look"
       ],
       "journeys": [
         "docs/journeys/4-understand.md"
@@ -149,7 +151,7 @@
       "title": "\"How this was built\": the agent development system, to explore from the home screen and in a case study",
       "why": "One of the six is the AI development system that built the others. People who only want to look at the system itself can.",
       "bar": {
-        "standard": "A more comprehensive version of an app's part of the site, opened from the system's own picture on the home screen. \"How this was built\": a case study of the agent development system, drawn from its system reviews and metrics: what it automated, where people stayed in the loop, what broke.",
+        "standard": "A more comprehensive version of an app's part of the site, opened from the system's own picture on the home screen, and at least as good to explore as the best app's part. \"How this was built\": a case study of the agent development system, drawn from its system reviews and metrics: what it automated, where people stayed in the loop, what broke.",
         "reference": null,
         "candidates": [
           {
@@ -183,7 +185,7 @@
       "title": "Reach out: a clear, low-friction way to get in touch",
       "why": "Who it's for, first: a hiring manager, recruiter or senior engineer deciding whether to talk to the owner.",
       "bar": {
-        "standard": "A clear, low-friction way to get in touch. Decision 3, contact: an email link with a LinkedIn link beside it. The email address is one on the portfolio's own domain, so until the domain exists the page carries the LinkedIn link only.",
+        "standard": "A clear, low-friction way to get in touch. The walk ends on a high point that leads there. Decision 3, contact: an email link with a LinkedIn link beside it. The email address is one on the portfolio's own domain, so until the domain exists the page carries the LinkedIn link only.",
         "reference": null,
         "candidates": [
           {
@@ -205,7 +207,8 @@
       },
       "user_sees": true,
       "features": [
-        "contact"
+        "contact",
+        "gallery-ending"
       ],
       "journeys": [
         "docs/journeys/5-reach-out.md"
@@ -213,10 +216,10 @@
     },
     {
       "id": "craft",
-      "title": "Fast, accessible and inventive: an experience, like a digital gallery the visitor walks through",
+      "title": "It feels finished: an experience, like a digital gallery the visitor walks through, that is fast, accessible and inventive",
       "why": "The site is itself the first piece of evidence. It should be fast, accessible and inventive, so a visitor has already formed a view of the owner's craft before reading a word. Principle 3: Motion with purpose. Interaction and animation explain something (how data flows, how an app reveals results); they never block reading. Everything respects `prefers-reduced-motion`, with a visible motion toggle.",
       "bar": {
-        "standard": "Principle 2: Performance is a feature. Budgets are requirements and checked in CI: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, on a mid-range phone. Quality bar: Lighthouse ≥ 90 on mobile for performance, accessibility and best practice; zero axe violations; no layout overflow at 375 px. Information architecture and visual concept agreed (spec plus a design-critique pass) before the case studies are written. The look is \"Painted rooms\": the wall takes a colour for each app.",
+        "standard": "Polish: it always opens, never loses you, and shows nothing unfinished. Design: \"Painted rooms\", where the wall takes a colour for each app, each room belongs to its exhibit, and the work is the biggest thing there. Animation: it carries you from room to room, and explains. Principle 2: Performance is a feature, with budgets that are requirements and checked in CI: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 on a mid-range phone; Lighthouse ≥ 90 on mobile for performance, accessibility and best practice; zero axe violations; no layout overflow at 375 px.",
         "reference": null,
         "candidates": [
           {
@@ -238,6 +241,7 @@
       },
       "user_sees": true,
       "features": [
+        "rooms-of-their-own",
         "design-concept",
         "visual-style",
         "budget-checks",
@@ -292,20 +296,16 @@
   ],
   "unplaced": [
     {
-      "from": "Portfolio — vision",
-      "text": "*Approved by the owner on 8 November 2026 (#4); changed by the owner on 27 November 2026 (#30); last changed at his word on 26 December 2026 (#80). This is the contract: agents may not change it, and every issue and PR is judged against it.*"
+      "from": "Written 1 January 2027 at his request. Polish, design and animation: the level on every screen",
+      "text": "These say how good the site should feel, not what to build. Hold every new or changed screen against them.\n\n**Polish: it holds up in a stranger's hands.**\n\n- **It always opens.** On a weak signal, an old phone or an odd window size, the visitor gets something finished to look at, never a half-built page.\n- **It never loses you.** You always know which room you are in, how far you have come and how to leave. Once you are walking, nothing moves you except your own hand.\n- **It respects two minutes.** Someone who leaves early has still met the owner, tried something and seen the strongest proof. Staying longer is a reward.\n- **Everything shown is true and finished.** No filler, no note to the builder, and no promise without something behind it. A placeholder for the owner's own words (decision 2) is for the time before the site is finished.\n- **The quiet version is a version, not a leftover.** With motion off, on a small phone or by keyboard, it is the same gallery.\n\n**Design: a gallery by one person, not a template.**\n\n- **Each room belongs to its exhibit.** The app's own look decides the room. Cover the name and you could still tell whose room it is.\n- **The work is the biggest thing there.** Menus and labels step back once you are in.\n- **One hand throughout.** The opening, the rooms, the system, the ending and the case studies are clearly by the same person.\n- **Shown before told.** If a sentence explains something the visitor could do or watch, it is not finished.\n- **Loud and quiet.** Some rooms are full and some are nearly empty, so the walk has a rhythm.\n\n**Animation: it carries you from one thing to the next.**\n\n- **It moves you through a place.** Things come from somewhere and go somewhere. They do not only fade over each other.\n- **It explains.** When something moves, you understand the app or the system better than before.\n- **Your hand leads.** You can stop, go back or skip at any time, and wherever you stop looks composed.\n- **Each room moves in its own way, by the same rules.** One can be slow and another crisp, and both settle alike.\n- **The big moments are few.** The opening is one and the ending is another. What lies between is calmer.\n\n**How to tell:** hand a phone to someone who knows nothing about it. After two minutes, can they say who the owner is, describe one thing they did there and point to the part they would show a friend? Then stop anywhere: a screen that could come from somebody else's portfolio, or that looks caught halfway, is not done."
     },
     {
       "from": "The core journey (what \"working\" means): the heading and the names of its five steps (each step is an outcome above)",
       "text": "1. **Land**\n2. **Scan**\n3. **Try**\n4. **Understand**\n5. **Reach out**"
     },
     {
-      "from": "Principles: 5 (1 is under Try, 2 and 3 are under Fast, accessible and inventive, 4 is under Understand)",
+      "from": "Principles: 5 (1 is under Try, 2 and 3 are under It feels finished, 4 is under Understand)",
       "text": "5. **Public by design.** This repo is public: no private data, no unpublished details of the private apps, no secrets. Anything sensitive is described, not shown."
-    },
-    {
-      "from": "Done for 2026 (the done-2026 milestone): the opening line (its eight lines are all in the outcomes above)",
-      "text": "The site is **done** when all of these are true:"
     },
     {
       "from": "Not in 2026",
@@ -316,8 +316,8 @@
       "text": "Answered by the owner on 26 and 27 November 2026 (#21, #30).\n\n1. **Domain:** one personal domain, with apps on subdomains. The site goes live on Cloudflare's free address first and the domain is attached when the owner has chosen it; \"live\" in the done list still means the owner's own domain.\n2. **How personal:** a short about section with no photo. A placeholder stands in until the owner supplies the text.\n3. **Contact:** an email link with a LinkedIn link beside it. The email address is one on the portfolio's own domain, so until the domain exists the page carries the LinkedIn link only.\n4. **Private apps:** recordings and case studies, with no code links; the owner approves each recording before it is published.\n5. **Case studies:** an agent drafts each one from that project's decisions, reviews and numbers, and the owner edits and approves it. \"How this was built\" can start now; each app's study starts once the app is about 70% through its milestone.\n6. **Project status:** read when the site builds from a small public file that holds each project's percentage and last update and nothing else (`specs/build-time-status.md`)."
     },
     {
-      "from": "Order of work",
-      "text": "1. **Foundations (weeks 1–2):** scaffold Astro + MDX, `.ops.yml`, CI with the performance budgets, a preview deploy.\n2. **Concept (weeks 2–3):** information architecture, visual concept and the design critique.\n3. **Gallery:** the opening with the owner's voice, the home screen, each app's part and the system's part, with a development version online for feedback as soon as possible.\n4. **Content (weeks 4–6):** the six project pages and case studies; a case study only starts once its app is about 70% through its milestone.\n5. **Polish (weeks 6–7):** the London Living embed, final quality pass, custom domain."
+      "from": "Words that made room in the outcomes above, kept word for word",
+      "text": "- The title of the outcome about how the site feels: \"Fast, accessible and inventive: an experience, like a digital gallery the visitor walks through\"\n- Its standard: \"Principle 2: Performance is a feature. Budgets are requirements and checked in CI: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, on a mid-range phone. Quality bar: Lighthouse ≥ 90 on mobile for performance, accessibility and best practice; zero axe violations; no layout overflow at 375 px. Information architecture and visual concept agreed (spec plus a design-critique pass) before the case studies are written. The look is \"Painted rooms\": the wall takes a colour for each app.\""
     }
   ]
 }
