@@ -29,3 +29,10 @@ test('embed urls: same-origin paths and https only', () => {
 test('no real demo is added yet: every project is a placeholder', () => {
   for (const p of PROJECTS) assert.equal(demoState(p.demoSpec), 'placeholder');
 });
+test('a project with no usable demo has no demo section on its page', async () => {
+  const { readFileSync } = await import('node:fs');
+  const page = readFileSync(new URL('../src/components/ProjectPage.astro', import.meta.url), 'utf8');
+  assert.match(page, /hasDemo && \(/);
+  const demo = readFileSync(new URL('../src/components/Demo.astro', import.meta.url), 'utf8');
+  assert.ok(!/Placeholder/.test(demo));
+});

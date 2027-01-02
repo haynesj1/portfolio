@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Demo from './Demo.astro';
+import { demoState } from '../demo.mjs';
 import { CASE_STUDY_SECTIONS, codeLink, factsFor, nextProject, projectBySlug } from '../data/projects.mjs';
 import { getProject } from '../lib/projects-status.mjs';
 import { statusLine } from '../lib/status.mjs';
@@ -12,13 +13,17 @@ const facts = factsFor(project, synthetic);
 const next = nextProject(project.slug);
 const code = codeLink(project);
 const hasContact = Object.keys(import.meta.glob('/src/pages/contact{.astro,.mdx,.md,/index.*}')).length > 0;
-const placeholder = synthetic ? 'Synthetic fixture text.' : 'Placeholder: wording to be supplied by the owner.';
+// Only finished things are shown: a demo once there is one, the sections the case study has, and the facts supplied.
+const hasDemo = demoState(project.demoSpec) !== 'placeholder';
+const sections = CASE_STUDY_SECTIONS.filter((s) => synthetic || Astro.slots.has(s.id));
+const written = sections.length > 0;
+const factRows = [['Stack', facts.stack], ['Dates', facts.dates]].filter(([, f]) => f.supplied || synthetic);
 ---
 <Base title={synthetic ? `${project.title} (synthetic fixture)` : project.title}>
   <article class="project">
     <header>
       <h1>{project.title}</h1>
-      <p class="promise">{promise ?? (synthetic ? 'Synthetic one-line promise for the template fixture.' : 'Placeholder: one-line promise to be supplied.')}</p>
+      {(promise || synthetic) && <p class="promise">{promise ?? 'Synthetic one-line promise for the template fixture.'}</p>}
       <p class="meta">
         <span class="chip">In build</span>
         {project.updated && <span class="status-line">{statusLine(project)}</span>}
@@ -26,39 +31,50 @@ const placeholder = synthetic ? 'Synthetic fixture text.' : 'Placeholder: wordin
       </p>
     </header>
 
-    <section class="demo" aria-labelledby="demo-h">
-      <h2 id="demo-h">Demo</h2>
-      <Demo project={project} synthetic={synthetic} />
-    </section>
+    {hasDemo && (
+      <section class="demo" aria-labelledby="demo-h">
+        <h2 id="demo-h">Demo</h2>
+        <Demo project={project} synthetic={synthetic} />
+      </section>
+    )}
 
     <section class="case-study" aria-labelledby="cs-h">
       <h2 id="cs-h">Case study</h2>
-      <details class="toc">
-        <summary>Contents</summary>
-        <ol>
-          {CASE_STUDY_SECTIONS.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
-        </ol>
-      </details>
-      {CASE_STUDY_SECTIONS.map((s) => (
-        <section id={s.id} aria-labelledby={`${s.id}-h`}>
-          <h3 id={`${s.id}-h`}>{s.title}</h3>
-          {Astro.slots.has(s.id) ? <slot name={s.id} /> : <p class="placeholder">{placeholder}</p>}
-        </section>
-      ))}
+      {written ? (
+        <>
+          <details class="toc">
+            <summary>Contents</summary>
+            <ol>
+              {sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+            </ol>
+          </details>
+          {sections.map((s) => (
+            <section id={s.id} aria-labelledby={`${s.id}-h`}>
+              <h3 id={`${s.id}-h`}>{s.title}</h3>
+              {Astro.slots.has(s.id) ? <slot name={s.id} /> : <p>Synthetic fixture text.</p>}
+            </section>
+          ))}
+        </>
+      ) : (
+        <p class="not-written">The case study for this project is not written yet.</p>
+      )}
     </section>
 
-    <section class="facts" aria-labelledby="facts-h">
-      <h2 id="facts-h">Facts</h2>
-      <dl>
-        <dt>Stack</dt><dd class={facts.stack.supplied ? undefined : 'placeholder'}>{facts.stack.text}</dd>
-        <dt>Dates</dt><dd class={facts.dates.supplied ? undefined : 'placeholder'}>{facts.dates.text}</dd>
-      </dl>
-    </section>
+    {factRows.length > 0 && (
+      <section class="facts" aria-labelledby="facts-h">
+        <h2 id="facts-h">Facts</h2>
+        <dl>
+          {factRows.map(([label, f]) => <><dt>{label}</dt><dd>{f.text}</dd></>)}
+        </dl>
+      </section>
+    )}
 
-    <section class="contact-block" aria-labelledby="contact-h">
-      <h2 id="contact-h">Get in touch</h2>
-      {hasContact ? <p><a href="/contact/">Contact me</a></p> : <p class="placeholder">Placeholder: contact details to come.</p>}
-    </section>
+    {hasContact && (
+      <section class="contact-block" aria-labelledby="contact-h">
+        <h2 id="contact-h">Get in touch</h2>
+        <p><a href="/contact/">Contact me</a></p>
+      </section>
+    )}
 
     <nav class="next-project" aria-label="Next project">
       <a href={`/projects/${next.slug}/`}>Next project: {next.title}</a>

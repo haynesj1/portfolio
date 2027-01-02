@@ -1,6 +1,8 @@
 // Smoke check: run after `npm run build`. Verifies expected routes were generated.
 import { readFileSync, existsSync } from 'node:fs';
 import { brokenLinks, frameLinks } from './links.mjs';
+import { PROJECTS } from '../src/data/projects.mjs';
+import { demoState } from '../src/demo.mjs';
 
 const checks = [
   ['dist/index.html', 'Portfolio'],
@@ -18,25 +20,34 @@ for (const [file, text] of checks) {
   if (file.includes('example-project') && !/<h1[^>]*>Example project<\/h1>/.test(html)) {
     console.error(`${file}: MDX heading not rendered`); failed = true; continue;
   }
-  if (file.includes('/projects/') || file.includes('example-project')) {
-    const sections = ['what-it-is', 'what-was-hard', 'decisions', 'how-i-know', 'what-went-wrong', 'code-and-links'];
-    const at = sections.map((id) => html.indexOf(`id="${id}"`));
-    if (at.some((i) => i < 0) || at.some((i, k) => k && i < at[k - 1]) || !html.includes('class="toc"') || !html.includes('next-project')) {
-      console.error(`${file}: case study sections, contents list or next link missing or out of order`); failed = true; continue;
-    }
+  // Only finished things are shown: the word "Placeholder" is left to the home and about pages, which wait for the owner's words.
+  if (!['dist/index.html', 'dist/about/index.html'].includes(file) && /placeholder/i.test(html)) {
+    console.error(`${file}: shows the word "placeholder"`); failed = true; continue;
   }
   if (file.includes('/projects/') || file.includes('example-project')) {
-    // Section-slot rendering: supplied MDX sections replace the placeholder; sections without content keep it.
     const ids = ['what-it-is', 'what-was-hard', 'decisions', 'how-i-know', 'what-went-wrong', 'code-and-links'];
-    const supplied = ['development-system', 'goals-assistant', 'kindle-daily', 'clear80'].some((s) => file.includes(s)) ? ids : [];
-    const bad = ids.filter((id, k) => {
-      const start = html.indexOf(`id="${id}"`);
-      const end = k + 1 < ids.length ? html.indexOf(`id="${ids[k + 1]}"`) : html.indexOf('class="facts"');
-      const body = html.slice(start, end);
-      const hasPlaceholder = body.includes('class="placeholder"');
-      return supplied.includes(id) ? hasPlaceholder || body.length < 150 : !hasPlaceholder;
-    });
-    if (bad.length) { console.error(`${file}: section content or placeholder wrong for ${bad.join(', ')}`); failed = true; continue; }
+    const slug = file.split('/')[2];
+    const written = file.includes('example-project') || ['development-system', 'goals-assistant', 'kindle-daily', 'clear80'].includes(slug);
+    const sectionIds = [...html.matchAll(/<section id="([a-z-]+)"/g)].map((m) => m[1]);
+    const project = PROJECTS.find((p) => p.slug === slug);
+    const wantDemo = file.includes('example-project') || demoState(project?.demoSpec) !== 'placeholder';
+    const problems = [];
+    if (written) {
+      const at = ids.map((id) => html.indexOf(`id="${id}"`));
+      if (JSON.stringify(sectionIds) !== JSON.stringify(ids)) problems.push(`sections are ${sectionIds.join(', ') || 'none'}`);
+      if (!html.includes('class="toc"')) problems.push('no contents list');
+      ids.forEach((id, k) => {
+        const end = at[k] < 0 ? -1 : html.indexOf('</section>', at[k]);
+        if (!file.includes('example-project') && at[k] >= 0 && end - at[k] < 150) problems.push(`${id} is empty`);
+      });
+      if (html.includes('not written yet')) problems.push('a written case study says it is not written');
+    } else {
+      if (sectionIds.length || html.includes('class="toc"')) problems.push('an unwritten case study shows section headings or a contents list');
+      if ((html.match(/The case study for this project is not written yet\./g) || []).length !== 1) problems.push('the "not written yet" line is not shown exactly once');
+    }
+    if (html.includes('class="demo"') !== wantDemo) problems.push(wantDemo ? 'its demo is missing' : 'it shows a demo section with no demo');
+    if (!html.includes('next-project')) problems.push('no next link');
+    if (problems.length) { console.error(`${file}: ${problems.join('; ')}`); failed = true; continue; }
   }
   if (file === 'dist/index.html') {
     const slugs = ['london-living', 'the-island', 'goals-assistant', 'kindle-daily', 'clear80', 'development-system'];
