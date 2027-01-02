@@ -37,7 +37,7 @@ for (const [file, text] of checks) {
       if (JSON.stringify(sectionIds) !== JSON.stringify(ids)) problems.push(`sections are ${sectionIds.join(', ') || 'none'}`);
       if (!html.includes('class="toc"')) problems.push('no contents list');
       ids.forEach((id, k) => {
-        const end = k + 1 < ids.length ? html.indexOf(`id="${ids[k + 1]}"`) : html.indexOf('class="next-project"');
+        const end = at[k] < 0 ? -1 : html.indexOf('</section>', at[k]);
         if (!file.includes('example-project') && at[k] >= 0 && end - at[k] < 150) problems.push(`${id} is empty`);
       });
       if (html.includes('not written yet')) problems.push('a written case study says it is not written');
