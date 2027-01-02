@@ -7,10 +7,10 @@ test('supplied stack and dates are shown as given, not as placeholders', () => {
   assert.deepEqual(f.stack, { text: 'Synthetic stack', supplied: true });
   assert.deepEqual(f.dates, { text: 'Synthetic dates', supplied: true });
 });
-test('missing, empty or non-string values fall back to the placeholder, never an empty dd', () => {
+test('missing, empty or non-string values are not supplied and carry no text, so the page leaves them out', () => {
   for (const bad of [undefined, null, '', '   ', 5]) {
     const f = factsFor({ stack: bad, dates: bad });
-    assert.deepEqual(f.stack, { text: 'Placeholder: to be supplied.', supplied: false });
+    assert.deepEqual(f.stack, { text: '', supplied: false });
     assert.equal(f.dates.supplied, false);
   }
 });
